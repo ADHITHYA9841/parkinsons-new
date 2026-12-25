@@ -130,7 +130,6 @@ def run(data_dir: Path, out_dir: Path, seed: int = 2026) -> dict:
             writer = csv.DictWriter(f, fieldnames=list(records[0])); writer.writeheader(); writer.writerows(records)
     (out_dir / "cross_validation_results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     make_plots(summary, out_dir)
-    write_report(summary, out_dir)
     return summary
 
 def make_plots(summary: dict, out_dir: Path) -> None:
@@ -167,22 +166,6 @@ def make_plots(summary: dict, out_dir: Path) -> None:
     axes[1].set(xlabel="Recall", ylabel="Precision", title="Out-of-fold precision–recall")
     axes[0].legend(fontsize=7); axes[1].legend(fontsize=7)
     fig.tight_layout(); fig.savefig(out_dir / "roc_pr_comparison.png", dpi=160); plt.close(fig)
-
-def write_report(summary: dict, out_dir: Path) -> None:
-    lines = ["# OpenNeuro ds005892 training and evaluation", "",
-             "Five-fold participant-level cross-validation on T1-weighted MRI. PD-NC and PD-MCI are combined as Parkinson; Control is the negative class.",
-             "Each participant receives one out-of-fold prediction. A stratified inner validation partition selects the checkpoint within each outer fold. Threshold is fixed at 0.50.",
-             "This is a small single-site cohort and remains exploratory. The result is not clinical validation.", "",
-             f"Participants: {summary['participants']} ({summary['controls']} controls, {summary['parkinson']} Parkinson).", "",
-             "| Model | Accuracy (95% participant bootstrap CI) | Precision | Sensitivity | Specificity | F1 | ROC-AUC |", "|---|---:|---:|---:|---:|---:|---:|"]
-    for name, record in summary["models"].items():
-        m = record["metrics"]
-        ci = m.get("accuracy_bootstrap_95_ci", [None, None])
-        accuracy_text = f"{m['accuracy']:.1%} ({ci[0]:.1%}–{ci[1]:.1%})" if ci[0] is not None else f"{m['accuracy']:.1%}"
-        lines.append(f"| {name} | {accuracy_text} | {m['precision']:.1%} | {m['sensitivity']:.1%} | {m['specificity']:.1%} | {m['f1']:.1%} | {m['roc_auc']:.3f} |")
-    lines += ["", "Dataset: [OpenNeuro ds005892](https://openneuro.org/datasets/ds005892/versions/1.0.0); participant-level diagnostic groups and T1 scans.",
-              "Raw scans are local only and were not added to Git."]
-    (out_dir / "RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 def main() -> None:
     parser = argparse.ArgumentParser()
