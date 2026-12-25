@@ -25,9 +25,9 @@ The app is configured with four model checkpoints. Their saved validation scores
 | Model | Dataset and validation protocol | Accuracy |
 |---|---|---:|
 | Custom CNN | Irfan Sheriff Kaggle MRI dataset; image-level stratified split, 582 train / 125 validation / 124 test | 96.8% at threshold 0.50; 96.0% at threshold 0.37 |
-| CNN–Transformer | Tao Wu cohort; participant-held-out validation (8 participants) | 75.0% |
-| ResNet18 | Tao Wu cohort; participant-held-out validation (8 participants) | 75.0% |
-| EfficientNet-B0 | Tao Wu cohort; participant-held-out validation (8 participants) | 62.5% |
+| CNN–Transformer | Tao Wu cohort; participant-held-out validation | 75.0% |
+| ResNet18 | Tao Wu cohort; participant-held-out validation | 75.0% |
+| EfficientNet-B0 | Tao Wu cohort; participant-held-out validation | 62.5% |
 
 The Custom CNN’s Kaggle dataset has no verified participant IDs. Its image-level validation score may be affected by related images appearing across splits; it is not patient-level or independent test accuracy. The other three scores use a small participant-held-out validation cohort. Full metrics and checkpoint details are in [`configs/model_selection.json`](configs/model_selection.json).
 
