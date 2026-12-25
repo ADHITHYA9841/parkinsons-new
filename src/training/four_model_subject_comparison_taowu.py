@@ -266,6 +266,9 @@ def fit_one(name, settings, rows, manifest_hash):
                 ids=order[start:start+batch_size]; z=cached_train[ids]; target=train_y[ids]
                 logits=head(z.flatten(0,1)).reshape(len(ids),5,2).mean(1)
                 loss=criterion(logits,target); head_opt.zero_grad(set_to_none=True);loss.backward();head_opt.step();loss_sum+=float(loss.detach())*len(ids);seen+=len(ids)
+            # Validation must use inference mode for the classifier too; otherwise
+            # dropout remains active after model.eval() and checkpoint ranking is noisy.
+            head.eval()
             with torch.no_grad():
                 logits=head(cached_val.flatten(0,1)).reshape(len(val),5,2).mean(1)
                 scores=logits.softmax(1)[:,1].numpy(); labels=val_y.numpy(); val_loss=float(F.cross_entropy(logits,val_y))

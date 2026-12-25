@@ -57,7 +57,7 @@
   "validation_loss": 0.6597166657447815,
   "trainable_parameters": 1131954,
   "duration_seconds": 19.117626199999904,
-  "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/efficientnet_b0/selected.pt",
+  "checkpoint": null,
   "checkpoint_sha256": "7469be65cd1468a26f0a0f41060b4d425edc64aae8c28fd97d8ae7a2be0b5e0c",
   "manifest_sha256": "00f93daae71641dd3218ca1b41a69de33b9c94330a12a00560bd101dad5dbc2d"
 }

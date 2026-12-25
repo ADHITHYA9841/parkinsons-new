@@ -9,7 +9,7 @@
   "selected_by_model": {
     "custom_cnn": {
       "trial": "seed2027_dropout030",
-      "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/custom_cnn/selected.pt",
+      "checkpoint": null,
       "checkpoint_sha256": "51dbc6e398a37df8f2b2f4bb573afc9513be0c751dd4bc31e62fbe8f68f01e0a",
       "selected_epoch": 3,
       "selected_stage": "full_model",
@@ -114,7 +114,7 @@
     },
     "efficientnet_b0": {
       "trial": "seed2027_dropout030",
-      "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/efficientnet_b0/selected.pt",
+      "checkpoint": null,
       "checkpoint_sha256": "b36d054fbee47b54fcdbd170b905400ec092f5d6d9c3e7a1c94843eb0dee169d",
       "selected_epoch": 7,
       "selected_stage": "head",
@@ -179,7 +179,7 @@
           "balanced_accuracy": 0.625
         },
         "validation_loss": 0.6933147311210632,
-        "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/custom_cnn/selected.pt",
+        "checkpoint": null,
         "checkpoint_sha256": "51dbc6e398a37df8f2b2f4bb573afc9513be0c751dd4bc31e62fbe8f68f01e0a"
       },
       {
@@ -377,7 +377,7 @@
           "balanced_accuracy": 0.875
         },
         "validation_loss": 0.565739631652832,
-        "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/efficientnet_b0/selected.pt",
+        "checkpoint": null,
         "checkpoint_sha256": "b36d054fbee47b54fcdbd170b905400ec092f5d6d9c3e7a1c94843eb0dee169d"
       },
       {
@@ -413,5 +413,6 @@
         "checkpoint_sha256": "f9cfd3dee36acaf0376d7ea93bd76b5caa02481301f6fa1b168805d562d16ade"
       }
     ]
-  }
+  },
+  "transfer_validation_warning": "Earlier classifier-only ResNet18/EfficientNet-B0 validation metrics had dropout active and are superseded by reports/evaluation/final_tuning/final_validation_selection.json."
 }

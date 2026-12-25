@@ -61,7 +61,7 @@
   "validation_loss": 0.6926668286323547,
   "trainable_parameters": 303650,
   "duration_seconds": 253.78598590000001,
-  "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/custom_cnn/selected.pt",
+  "checkpoint": null,
   "checkpoint_sha256": "ffc73cf6da94acf3029058b34b9acaccb7270bd5380a338fd996c33d67391a2e",
   "manifest_sha256": "00f93daae71641dd3218ca1b41a69de33b9c94330a12a00560bd101dad5dbc2d"
 }

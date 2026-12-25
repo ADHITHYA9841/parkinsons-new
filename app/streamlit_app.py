@@ -510,7 +510,7 @@ def _render_model_comparison() -> None:
     with tabs[0]:
         st.info("The image-grouped Kaggle experiment is not part of this final participant-level tuning run.")
     with tabs[1]:
-        tuning = _read_json("reports/evaluation/validation_tuning_round3/validation_search.json")
+        tuning = _read_json("reports/evaluation/final_tuning/final_validation_selection.json")
         historical = _read_json("reports/evaluation/four_model_subject_comparison_parkinsons_new_final/summary.json")
         st.warning("Active checkpoints were selected using eight validation participants. The test set was not rerun after tuning. Historical test metrics below belong to the earlier checkpoints and do not describe the active models.")
         selected = tuning.get("selected_by_model", {}) if isinstance(tuning, dict) else {}
@@ -545,7 +545,7 @@ def _render_model_comparison() -> None:
 
 
 def _build_research_report() -> str:
-    tuning = _read_json("reports/evaluation/validation_tuning_round3/validation_search.json")
+    tuning = _read_json("reports/evaluation/final_tuning/final_validation_selection.json")
     historical = _read_json("reports/evaluation/four_model_subject_comparison_parkinsons_new_final/summary.json")
     lines = ["# Parkinson MRI model evaluation", "", DISCLAIMER, "",
              "## Active tuned checkpoints · validation only", "",

@@ -1,0 +1,67 @@
+{
+  "model": "custom_cnn",
+  "config": {
+    "model": {
+      "name": "custom_cnn",
+      "num_classes": 2,
+      "dropout": 0.2,
+      "input_channels": 1,
+      "architecture": {
+        "conv_channels": [
+          32,
+          64,
+          128
+        ],
+        "dense_units": 128,
+        "pooling": "adaptive"
+      }
+    },
+    "preprocessing": {
+      "image_size": [
+        128,
+        128
+      ],
+      "grayscale": true,
+      "normalize": "minmax",
+      "input_normalization": "symmetric"
+    },
+    "inference": {
+      "threshold": 0.5,
+      "uncertainty_margin": 0.1
+    }
+  },
+  "selected_epoch": 23,
+  "selected_stage": "full_model",
+  "validation_metrics": {
+    "accuracy": 0.625,
+    "precision": 0.6666666666666666,
+    "recall": 0.5,
+    "sensitivity": 0.5,
+    "specificity": 0.75,
+    "f1": 0.5714285714285715,
+    "roc_auc": 0.5,
+    "average_precision": 0.6904761904761905,
+    "threshold": 0.5,
+    "true_negative": 3,
+    "false_positive": 1,
+    "false_negative": 2,
+    "true_positive": 2,
+    "confusion_matrix": [
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "balanced_accuracy": 0.625
+  },
+  "validation_loss": 0.7288838028907776,
+  "trainable_parameters": 303650,
+  "duration_seconds": 264.9858413999991,
+  "checkpoint": "models/four_model_validation_tuning_round4_seed2031_lowdrop_noaug/custom_cnn/selected.pt",
+  "checkpoint_sha256": "82fea316fc852b91ff5d02f2b973e8b296cd89d512b17b6c9d2f87936924d590",
+  "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1"
+}

@@ -10,7 +10,7 @@
   "selected_by_model": {
     "custom_cnn": {
       "trial": "seed2027_dropout030",
-      "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/custom_cnn/selected.pt",
+      "checkpoint": null,
       "checkpoint_sha256": "51dbc6e398a37df8f2b2f4bb573afc9513be0c751dd4bc31e62fbe8f68f01e0a",
       "selected_epoch": 3,
       "selected_stage": "full_model",
@@ -45,7 +45,7 @@
     },
     "hybrid_cnn_transformer": {
       "trial": "previous_final",
-      "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/hybrid_cnn_transformer/selected.pt",
+      "checkpoint": null,
       "checkpoint_sha256": "8ce892febcfd7b22c33bba811515e0523f9ef653f77cab500e6a2d4707d33fcb",
       "selected_epoch": 5,
       "selected_stage": "full_model",
@@ -115,7 +115,7 @@
     },
     "efficientnet_b0": {
       "trial": "seed2027_dropout030",
-      "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/efficientnet_b0/selected.pt",
+      "checkpoint": null,
       "checkpoint_sha256": "b36d054fbee47b54fcdbd170b905400ec092f5d6d9c3e7a1c94843eb0dee169d",
       "selected_epoch": 7,
       "selected_stage": "head",
@@ -212,7 +212,7 @@
           "balanced_accuracy": 0.625
         },
         "validation_loss": 0.6933147311210632,
-        "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/custom_cnn/selected.pt",
+        "checkpoint": null,
         "checkpoint_sha256": "51dbc6e398a37df8f2b2f4bb573afc9513be0c751dd4bc31e62fbe8f68f01e0a"
       },
       {
@@ -506,7 +506,7 @@
           "balanced_accuracy": 0.875
         },
         "validation_loss": 0.565739631652832,
-        "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/efficientnet_b0/selected.pt",
+        "checkpoint": null,
         "checkpoint_sha256": "b36d054fbee47b54fcdbd170b905400ec092f5d6d9c3e7a1c94843eb0dee169d"
       },
       {
@@ -542,5 +542,6 @@
         "checkpoint_sha256": "50768e6caea9e2dad80100548d43c8d1c651655521aac28068da43ef378bee67"
       }
     ]
-  }
+  },
+  "transfer_validation_warning": "Earlier classifier-only ResNet18/EfficientNet-B0 validation metrics had dropout active and are superseded by reports/evaluation/final_tuning/final_validation_selection.json."
 }

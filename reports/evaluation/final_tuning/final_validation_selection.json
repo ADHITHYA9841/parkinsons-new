@@ -1,0 +1,264 @@
+{
+  "dataset": "Tao Wu PD MRI processed cohort",
+  "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
+  "validation_subjects": 8,
+  "test_partition": "Not accessed during final tuning; prior test results belong to earlier checkpoints.",
+  "transfer_validation_mode": "All final transfer-model metrics recomputed with model.eval(), including dropout head disabled.",
+  "selection_metric": "Validation balanced accuracy, then ROC-AUC, then lower cross-entropy; fixed threshold 0.50.",
+  "selected_by_model": {
+    "custom_cnn": {
+      "trial": "seed2031_lowdrop_noaug",
+      "checkpoint": "models/four_model_validation_tuning_round4_seed2031_lowdrop_noaug/custom_cnn/selected.pt",
+      "checkpoint_sha256": "82fea316fc852b91ff5d02f2b973e8b296cd89d512b17b6c9d2f87936924d590",
+      "selected_epoch": 23,
+      "selected_stage": "full_model",
+      "config": {
+        "model": {
+          "name": "custom_cnn",
+          "num_classes": 2,
+          "dropout": 0.2,
+          "input_channels": 1,
+          "architecture": {
+            "conv_channels": [
+              32,
+              64,
+              128
+            ],
+            "dense_units": 128,
+            "pooling": "adaptive"
+          }
+        },
+        "preprocessing": {
+          "image_size": [
+            128,
+            128
+          ],
+          "grayscale": true,
+          "normalize": "minmax",
+          "input_normalization": "symmetric"
+        },
+        "inference": {
+          "threshold": 0.5,
+          "uncertainty_margin": 0.1
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.625,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "sensitivity": 0.5,
+        "specificity": 0.75,
+        "f1": 0.5714285714285715,
+        "roc_auc": 0.5,
+        "average_precision": 0.6904761904761905,
+        "threshold": 0.5,
+        "true_negative": 3,
+        "false_positive": 1,
+        "false_negative": 2,
+        "true_positive": 2,
+        "confusion_matrix": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "balanced_accuracy": 0.625
+      },
+      "validation_loss": 0.7288838028907776,
+      "rank_rule": "inference-mode validation balanced accuracy, then ROC-AUC, then lower cross-entropy"
+    },
+    "hybrid_cnn_transformer": {
+      "trial": "seed2029_dropout040_moderate_aug",
+      "checkpoint": "models/four_model_validation_tuning_round3_seed2029_dropout040_moderate_aug/hybrid_cnn_transformer/selected.pt",
+      "checkpoint_sha256": "352845030f767551458356a0b3e1d1b396109f228102c6163617365c304b6711",
+      "selected_epoch": 10,
+      "selected_stage": "full_model",
+      "config": {
+        "model": {
+          "name": "hybrid_cnn_transformer",
+          "num_classes": 2,
+          "dropout": 0.4,
+          "input_channels": 1,
+          "hybrid": {
+            "conv_channels": [
+              16,
+              32,
+              64
+            ],
+            "embed_dim": 64,
+            "depth": 2,
+            "num_heads": 4,
+            "mlp_ratio": 2.0
+          }
+        },
+        "preprocessing": {
+          "image_size": [
+            128,
+            128
+          ],
+          "grayscale": true,
+          "normalize": "minmax",
+          "input_normalization": "symmetric"
+        },
+        "inference": {
+          "threshold": 0.5,
+          "uncertainty_margin": 0.1
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.75,
+        "precision": 0.75,
+        "recall": 0.75,
+        "sensitivity": 0.75,
+        "specificity": 0.75,
+        "f1": 0.75,
+        "roc_auc": 0.625,
+        "average_precision": 0.6568452380952381,
+        "threshold": 0.5,
+        "true_negative": 3,
+        "false_positive": 1,
+        "false_negative": 1,
+        "true_positive": 3,
+        "confusion_matrix": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "balanced_accuracy": 0.75
+      },
+      "validation_loss": 0.6911962032318115,
+      "rank_rule": "inference-mode validation balanced accuracy, then ROC-AUC, then lower cross-entropy"
+    },
+    "resnet18": {
+      "trial": "current_active_recomputed_in_eval_mode",
+      "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/resnet18/selected.pt",
+      "checkpoint_sha256": "a4ea1a5032764e51dfbe6ecb31ddf9f91355235658e5ea0dbea6a3373bf63361",
+      "selected_epoch": 1,
+      "selected_stage": "fine_tune",
+      "config": {
+        "model": {
+          "name": "resnet18",
+          "num_classes": 2,
+          "dropout": 0.45,
+          "input_channels": 3,
+          "transfer_learning": {
+            "pretrained": true,
+            "weights": "IMAGENET1K_V1",
+            "freeze_backbone": false
+          }
+        },
+        "preprocessing": {
+          "image_size": [
+            128,
+            128
+          ],
+          "grayscale": false,
+          "normalize": "imagenet",
+          "input_normalization": "imagenet"
+        },
+        "inference": {
+          "threshold": 0.5,
+          "uncertainty_margin": 0.1
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.8,
+        "roc_auc": 0.8125,
+        "average_precision": 0.7666666666666666,
+        "threshold": 0.5,
+        "true_negative": 2,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_positive": 4,
+        "confusion_matrix": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.75
+      },
+      "validation_loss": 0.6490934193134308,
+      "rank_rule": "inference-mode validation balanced accuracy, then ROC-AUC, then lower cross-entropy"
+    },
+    "efficientnet_b0": {
+      "trial": "seed2031_lowdrop_noaug_corrected",
+      "checkpoint": "models/four_model_validation_tuning_corrected_seed2031_lowdrop_noaug/efficientnet_b0/selected.pt",
+      "checkpoint_sha256": "91d8f0d5d41d78cfdd12afee33b2618421f9edbf4c486564a57671fa5a81cc8d",
+      "selected_epoch": 3,
+      "selected_stage": "head",
+      "config": {
+        "model": {
+          "name": "efficientnet_b0",
+          "num_classes": 2,
+          "dropout": 0.2,
+          "input_channels": 3,
+          "transfer_learning": {
+            "pretrained": true,
+            "weights": "IMAGENET1K_V1",
+            "freeze_backbone": false
+          }
+        },
+        "preprocessing": {
+          "image_size": [
+            128,
+            128
+          ],
+          "grayscale": false,
+          "normalize": "imagenet",
+          "input_normalization": "imagenet"
+        },
+        "inference": {
+          "threshold": 0.5,
+          "uncertainty_margin": 0.1
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.625,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "sensitivity": 0.5,
+        "specificity": 0.75,
+        "f1": 0.5714285714285715,
+        "roc_auc": 0.625,
+        "average_precision": 0.6672619047619048,
+        "threshold": 0.5,
+        "true_negative": 3,
+        "false_positive": 1,
+        "false_negative": 2,
+        "true_positive": 2,
+        "confusion_matrix": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "balanced_accuracy": 0.625
+      },
+      "validation_loss": 0.6819284558296204,
+      "rank_rule": "inference-mode validation balanced accuracy, then ROC-AUC, then lower cross-entropy"
+    }
+  }
+}

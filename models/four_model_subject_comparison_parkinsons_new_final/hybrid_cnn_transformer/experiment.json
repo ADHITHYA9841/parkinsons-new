@@ -63,7 +63,7 @@
   "validation_loss": 0.6902865767478943,
   "trainable_parameters": 119538,
   "duration_seconds": 121.28784589999941,
-  "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/hybrid_cnn_transformer/selected.pt",
+  "checkpoint": null,
   "checkpoint_sha256": "8ce892febcfd7b22c33bba811515e0523f9ef653f77cab500e6a2d4707d33fcb",
   "manifest_sha256": "00f93daae71641dd3218ca1b41a69de33b9c94330a12a00560bd101dad5dbc2d"
 }

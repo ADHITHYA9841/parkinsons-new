@@ -1,0 +1,281 @@
+{
+  "dataset": "Tao Wu cohort; participant-held-out split",
+  "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
+  "validation_subjects": 8,
+  "test_partition": "Not accessed; the held-out test set was previously evaluated and is excluded from tuning.",
+  "transfer_validation_mode": "model.eval() including dropout head; deterministic inference scoring",
+  "trials": [
+    "seed2032_transfer_standard",
+    "seed2033_transfer_moderate"
+  ],
+  "selected_by_model": {
+    "resnet18": {
+      "trial": "current_active_recomputed_in_eval_mode",
+      "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/resnet18/selected.pt",
+      "checkpoint_sha256": "a4ea1a5032764e51dfbe6ecb31ddf9f91355235658e5ea0dbea6a3373bf63361",
+      "selected_epoch": 1,
+      "selected_stage": "fine_tune",
+      "validation_metrics": {
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.8,
+        "roc_auc": 0.8125,
+        "average_precision": 0.7666666666666666,
+        "threshold": 0.5,
+        "true_negative": 2,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_positive": 4,
+        "confusion_matrix": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.75
+      },
+      "validation_loss": 0.6490934193134308,
+      "rank_rule": "validation balanced accuracy, then ROC-AUC, then lower cross-entropy; validation run in inference mode"
+    },
+    "efficientnet_b0": {
+      "trial": "current_active_recomputed_in_eval_mode",
+      "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/efficientnet_b0/selected.pt",
+      "checkpoint_sha256": "b36d054fbee47b54fcdbd170b905400ec092f5d6d9c3e7a1c94843eb0dee169d",
+      "selected_epoch": 7,
+      "selected_stage": "head",
+      "validation_metrics": {
+        "accuracy": 0.625,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "sensitivity": 0.5,
+        "specificity": 0.75,
+        "f1": 0.5714285714285715,
+        "roc_auc": 0.375,
+        "average_precision": 0.5654761904761905,
+        "threshold": 0.5,
+        "true_negative": 3,
+        "false_positive": 1,
+        "false_negative": 2,
+        "true_positive": 2,
+        "confusion_matrix": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "balanced_accuracy": 0.625
+      },
+      "validation_loss": 0.7033786773681641,
+      "rank_rule": "validation balanced accuracy, then ROC-AUC, then lower cross-entropy; validation run in inference mode"
+    }
+  },
+  "candidates": {
+    "resnet18": [
+      {
+        "trial": "current_active_recomputed_in_eval_mode",
+        "validation_metrics": {
+          "accuracy": 0.75,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.5,
+          "f1": 0.8,
+          "roc_auc": 0.8125,
+          "average_precision": 0.7666666666666666,
+          "threshold": 0.5,
+          "true_negative": 2,
+          "false_positive": 2,
+          "false_negative": 0,
+          "true_positive": 4,
+          "confusion_matrix": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "balanced_accuracy": 0.75
+        },
+        "validation_loss": 0.6490934193134308,
+        "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/resnet18/selected.pt",
+        "checkpoint_sha256": "a4ea1a5032764e51dfbe6ecb31ddf9f91355235658e5ea0dbea6a3373bf63361"
+      },
+      {
+        "trial": "seed2032_transfer_standard",
+        "validation_metrics": {
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.75,
+          "sensitivity": 0.75,
+          "specificity": 0.25,
+          "f1": 0.6,
+          "roc_auc": 0.1875,
+          "average_precision": 0.4660714285714286,
+          "threshold": 0.5,
+          "true_negative": 1,
+          "false_positive": 3,
+          "false_negative": 1,
+          "true_positive": 3,
+          "confusion_matrix": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "balanced_accuracy": 0.5
+        },
+        "validation_loss": 0.9362245798110962,
+        "checkpoint": "models/four_model_validation_tuning_corrected_seed2032_transfer_standard/resnet18/selected.pt",
+        "checkpoint_sha256": "adfdb3885a534a5d2a5a744044c6324d44bbf3ff923c2ac2b127fbb487c261c4"
+      },
+      {
+        "trial": "seed2033_transfer_moderate",
+        "validation_metrics": {
+          "accuracy": 0.625,
+          "precision": 0.6,
+          "recall": 0.75,
+          "sensitivity": 0.75,
+          "specificity": 0.5,
+          "f1": 0.6666666666666665,
+          "roc_auc": 0.5625,
+          "average_precision": 0.6047619047619048,
+          "threshold": 0.5,
+          "true_negative": 2,
+          "false_positive": 2,
+          "false_negative": 1,
+          "true_positive": 3,
+          "confusion_matrix": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "balanced_accuracy": 0.625
+        },
+        "validation_loss": 0.6908156275749207,
+        "checkpoint": "models/four_model_validation_tuning_corrected_seed2033_transfer_moderate/resnet18/selected.pt",
+        "checkpoint_sha256": "d8e8021cec0178cfae1ce730ed0ade254bd4f96339a05516a52cb83e6da78393"
+      }
+    ],
+    "efficientnet_b0": [
+      {
+        "trial": "current_active_recomputed_in_eval_mode",
+        "validation_metrics": {
+          "accuracy": 0.625,
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "sensitivity": 0.5,
+          "specificity": 0.75,
+          "f1": 0.5714285714285715,
+          "roc_auc": 0.375,
+          "average_precision": 0.5654761904761905,
+          "threshold": 0.5,
+          "true_negative": 3,
+          "false_positive": 1,
+          "false_negative": 2,
+          "true_positive": 2,
+          "confusion_matrix": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "balanced_accuracy": 0.625
+        },
+        "validation_loss": 0.7033786773681641,
+        "checkpoint": "models/four_model_validation_tuning_round2_seed2027_dropout030/efficientnet_b0/selected.pt",
+        "checkpoint_sha256": "b36d054fbee47b54fcdbd170b905400ec092f5d6d9c3e7a1c94843eb0dee169d"
+      },
+      {
+        "trial": "seed2032_transfer_standard",
+        "validation_metrics": {
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.5,
+          "sensitivity": 0.5,
+          "specificity": 0.5,
+          "f1": 0.5,
+          "roc_auc": 0.4375,
+          "average_precision": 0.5422619047619048,
+          "threshold": 0.5,
+          "true_negative": 2,
+          "false_positive": 2,
+          "false_negative": 2,
+          "true_positive": 2,
+          "confusion_matrix": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "balanced_accuracy": 0.5
+        },
+        "validation_loss": 0.6947166323661804,
+        "checkpoint": "models/four_model_validation_tuning_corrected_seed2032_transfer_standard/efficientnet_b0/selected.pt",
+        "checkpoint_sha256": "771f3d1d725cef6ea8b57f7660b8a195d31d524a5c68b4f8e1196a23be6bf0e2"
+      },
+      {
+        "trial": "seed2033_transfer_moderate",
+        "validation_metrics": {
+          "accuracy": 0.625,
+          "precision": 1.0,
+          "recall": 0.25,
+          "sensitivity": 0.25,
+          "specificity": 1.0,
+          "f1": 0.4,
+          "roc_auc": 0.375,
+          "average_precision": 0.5946428571428571,
+          "threshold": 0.5,
+          "true_negative": 4,
+          "false_positive": 0,
+          "false_negative": 3,
+          "true_positive": 1,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "balanced_accuracy": 0.625
+        },
+        "validation_loss": 0.7063462734222412,
+        "checkpoint": "models/four_model_validation_tuning_corrected_seed2033_transfer_moderate/efficientnet_b0/selected.pt",
+        "checkpoint_sha256": "b86c5b105647646d936365cf40b5e12c23e5a6329e3b39e0c1bf977868367d0b"
+      }
+    ]
+  }
+}
