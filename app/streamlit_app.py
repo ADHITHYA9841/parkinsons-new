@@ -506,10 +506,8 @@ def _comparison_rows(source: dict[str, Any] | list[Any] | None, metric_key: str)
 def _render_model_comparison() -> None:
     _page_header("Performance dashboard", "Model comparison",
                  "Validation results for the active tuned checkpoints, with earlier test results shown separately.")
-    tabs = st.tabs(["Kaggle image-grouped evaluation", "Participant-held-out evaluation", "OpenNeuro ds005892 CV"])
+    tabs = st.tabs(["Participant-held-out evaluation", "OpenNeuro ds005892 CV"])
     with tabs[0]:
-        st.info("The image-grouped Kaggle experiment is not part of this final participant-level tuning run.")
-    with tabs[1]:
         tuning = _read_json("artifacts/model_evaluation/active_validation_selection.json")
         historical = _read_json("artifacts/model_evaluation/historical_tao_wu_test_summary.json")
         st.warning("Active checkpoints were selected using eight validation participants. The test set was not rerun after tuning. Historical test metrics below belong to the earlier checkpoints and do not describe the active models.")
@@ -543,7 +541,7 @@ def _render_model_comparison() -> None:
                          "ROC-AUC": f"{record['test']['roc_auc']:.3f}" if record.get("test", {}).get("roc_auc") is not None else "N/A"}
                         for name, record in old_models.items()])
 
-    with tabs[2]:
+    with tabs[1]:
         cv = _read_json("artifacts/model_evaluation/openneuro_ds005892_cv/cross_validation_results.json")
         if not isinstance(cv, dict) or not cv.get("models"):
             st.info("OpenNeuro participant-level cross-validation results are not available yet.")

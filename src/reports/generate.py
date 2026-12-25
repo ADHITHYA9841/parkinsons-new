@@ -77,7 +77,6 @@ def generate_report(config: dict[str, Any], output_path: str | Path | None = Non
             [
                 "Dataset analysis has not been run yet.",
                 "",
-                "The current project context reports approximately 831 images: 610 Normal and 221 Parkinson. These values are contextual notes and are not used as computed results.",
                 "",
             ]
         )

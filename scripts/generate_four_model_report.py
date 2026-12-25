@@ -80,7 +80,6 @@ def main(run_id=RUN_ID):
     MODELS=ROOT/f'models/four_model_subject_comparison_{run_id}'
     summary=json.loads((OUT/'summary.json').read_text(encoding='utf-8'))
     results=json.loads((OUT/'test_results.json').read_text(encoding='utf-8'))
-    legacy=json.loads((ROOT/'reports/evaluation/phase5/summary.json').read_text(encoding='utf-8'))
     xai=explainability()
     fig,axes=plt.subplots(1,2,figsize=(10,4))
     for name,record in results.items():
@@ -99,16 +98,10 @@ def main(run_id=RUN_ID):
         val=record['validation'];m=record['test'];lines.append(f"| {name} | {fmt(val.get('balanced_accuracy'))} | {fmt(m.get('accuracy'))} | {fmt(m.get('precision'))} | {fmt(m.get('sensitivity'))} | {fmt(m.get('specificity'))} | {fmt(m.get('f1'))} | {fmt(m.get('roc_auc'))} |")
     lines += ['', 'The held-out set has 19 people (6 controls and 13 Parkinson). Its majority-class accuracy is 13/19 = 68.4%; none of the four candidates exceeds that baseline. Accuracy and ROC-AUC bootstrap intervals are in `test_results.json`; with this sample size, intervals are expected to be wide.', '',
       '## Dataset and leakage checks','',
-      'The 831-image Kaggle set has 610 Normal and 221 Parkinson images. The original audit found no byte-identical file duplicates, but no reliable patient identifiers; filename/series grouping is heuristic and labels align with distinct filename prefixes. Its near-duplicate audit found 42,806 perceptual-hash candidate pairs, including 327 pairs crossing the old train/validation/test split with thumbnail correlation ≥0.95 (none ≥0.99). The previous image-level scores of 95.97% for Custom CNN and 91.94% for CNN–Transformer have no corresponding checkpoint or prediction file and remain unverified. Existing frozen image-level evaluation on its split reported Custom CNN 51.6% and hybrid CNN–Transformer 68.0%, below the 77.9% majority baseline.', '',
       'For the patient-level benchmark, the prepared 97-subject cohort is used: 55 NYU and 42 NTUA subjects. The split manifest is hashed in `selection_freeze.json`; all five slices stay with their participant. The audit checked 485 sampled slices and found zero exact duplicate slice pairs and zero cross-subject pairs with 32×32 thumbnail correlation ≥0.99. This near-duplicate screen is heuristic and does not establish patient identity. Source-specific test metrics are included for NYU and NTUA because acquisition/site effects remain a concern.', '',
       '| Model | NYU accuracy | NYU ROC-AUC | NTUA accuracy | NTUA ROC-AUC |', '|---|---:|---:|---:|---:|']
     for name,record in results.items():
         by=record['metrics']['by_source'];lines.append(f"| {name} | {fmt(by['nyu']['accuracy'])} | {fmt(by['nyu']['roc_auc'])} | {fmt(by['ntua']['accuracy'])} | {fmt(by['ntua']['roc_auc'])} |")
-    lines += ['', '### Original 831-image dataset: exploratory image-level comparison', '',
-      'The existing frozen Phase 5 evaluation uses the original 831-image Kaggle dataset and one shared 122-image test split (95 Normal, 27 Parkinson). Patient independence is unverified, and the audit found 327 high-similarity candidate pairs crossing this split at thumbnail correlation ≥0.95. These results are shown for completeness but are not equivalent to the patient-level benchmark above.', '',
-      '| Model | Accuracy | Precision | Sensitivity | Specificity | F1 | ROC-AUC |', '|---|---:|---:|---:|---:|---:|---:|']
-    for record in legacy:
-        m=record['metrics'];lines.append(f"| {record['name']} | {fmt(m['accuracy'])} | {fmt(m['precision'])} | {fmt(m['sensitivity'])} | {fmt(m['specificity'])} | {fmt(m['f1'])} | {fmt(m['roc_auc'])} |")
     lines += ['',
       '## Training and model improvement','',
       'The Custom CNN uses adaptive pooling, dropout, mild affine augmentation, class-weighted patient-level loss and a validation-selected checkpoint. The CNN–Transformer keeps the project hybrid architecture and attention weights. ResNet18 and EfficientNet-B0 start from ImageNet V1 weights; each trains a classifier head and then fine-tunes the final feature block(s) with lower learning rates. All models receive five slices per training subject and are scored by subject. This evaluates a more appropriate unit than randomly split slices, but the cohort remains small.', '',

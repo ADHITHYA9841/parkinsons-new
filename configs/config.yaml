@@ -4,7 +4,7 @@ project:
   disclaimer: "This system is an AI research prototype for MRI image classification. It is not a clinically validated diagnostic tool and must not be used to diagnose, treat, or make medical decisions about Parkinson's disease."
 
 dataset:
-  path: data/external/irfansheriff-brain-mri-v1/parkinsons_dataset
+  path: data/external/taowu_pd_mri
   expanded_path: data/raw_expanded
   additional_path: data/additional_images
   class_dirs:

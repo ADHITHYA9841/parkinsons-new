@@ -25,7 +25,6 @@ The platform does not require patient names, addresses, or personal identifiers.
 ## Known Limitations
 
 - Limited dataset size.
-- Current project context reports approximately 831 MRI images: 610 Normal and 221 Parkinson.
 - Class imbalance may bias model behavior.
 - Subject-level independence cannot be verified unless subject identifiers are configured.
 - External validation has not been performed by this codebase.

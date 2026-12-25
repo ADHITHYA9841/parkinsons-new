@@ -510,7 +510,7 @@ def build_story() -> list[Flowable]:
         ["Expanded training dataset ready", "No"],
     ], [82 * mm, 92 * mm], s))
     story.append(Spacer(1, 6))
-    story.append(callout("The current project records 831 original images, 0 additional images, and 831 final images after expansion accounting. The expanded training folder is empty, so the expanded CNN, Transformer, and hybrid results are correctly marked not_run. Populate and validate that folder before making an expanded-dataset performance claim.", s, PALE_AMBER, AMBER))
+    story.append(callout("The active model workflow uses the participant-level Tao Wu MRI cohort. Confirm the configured data path and split manifest before starting a new training run.", s, PALE_AMBER, AMBER))
 
     story.extend(section_title("Limitations, Risks, and Review Guidance", "12", s))
     story.extend(bullets([
