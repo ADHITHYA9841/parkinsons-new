@@ -8,9 +8,9 @@
       "config": {
         "model": {
           "name": "custom_cnn",
-          "num_classes": 2,
-          "dropout": 0.2,
           "input_channels": 1,
+          "num_classes": 2,
+          "dropout": 0.35,
           "architecture": {
             "conv_channels": [
               32,
@@ -18,7 +18,40 @@
               128
             ],
             "dense_units": 128,
-            "pooling": "adaptive"
+            "pooling": "flatten"
+          },
+          "proposed_architecture": {
+            "conv_channels": [
+              32,
+              64,
+              128,
+              192
+            ],
+            "dense_units": 160,
+            "pooling": "adaptive",
+            "se_reduction": 8
+          },
+          "transformer": {
+            "patch_size": 16,
+            "embed_dim": 128,
+            "depth": 4,
+            "num_heads": 4,
+            "mlp_ratio": 2.0
+          },
+          "hybrid": {
+            "conv_channels": [
+              32,
+              64,
+              128
+            ],
+            "embed_dim": 128,
+            "depth": 3,
+            "num_heads": 4,
+            "mlp_ratio": 2.0
+          },
+          "transfer_learning": {
+            "pretrained": true,
+            "freeze_backbone": true
           }
         },
         "preprocessing": {
@@ -27,49 +60,76 @@
             128
           ],
           "grayscale": true,
+          "background_crop": {
+            "enabled": true,
+            "threshold": 8,
+            "padding": 6
+          },
+          "denoise": {
+            "enabled": true,
+            "method": "median",
+            "size": 3
+          },
+          "contrast": {
+            "enabled": true,
+            "method": "autocontrast",
+            "cutoff": 1
+          },
+          "gamma_correction": {
+            "enabled": false,
+            "gamma": 1.0
+          },
+          "sharpen": {
+            "enabled": true,
+            "radius": 1.0,
+            "percent": 120,
+            "threshold": 3
+          },
           "normalize": "minmax",
-          "input_normalization": "symmetric"
+          "channel_order": "chw"
         },
         "inference": {
           "threshold": 0.5,
           "uncertainty_margin": 0.1
         }
       },
-      "selected_epoch": 23,
+      "selected_epoch": 20,
       "selected_stage": "full_model",
       "validation_metrics": {
-        "accuracy": 0.625,
-        "precision": 0.6666666666666666,
-        "recall": 0.5,
-        "sensitivity": 0.5,
-        "specificity": 0.75,
-        "f1": 0.5714285714285715,
-        "roc_auc": 0.5,
-        "average_precision": 0.6904761904761905,
+        "accuracy": 0.968,
+        "precision": 0.9142857142857143,
+        "recall": 0.9696969696969697,
+        "sensitivity": 0.9696969696969697,
+        "specificity": 0.967391304347826,
+        "f1": 0.9411764705882354,
+        "roc_auc": 0.9944005270092227,
+        "average_precision": 0.9859394005583865,
         "threshold": 0.5,
-        "true_negative": 3,
-        "false_positive": 1,
-        "false_negative": 2,
-        "true_positive": 2,
+        "true_negative": 89,
+        "false_positive": 3,
+        "false_negative": 1,
+        "true_positive": 32,
         "confusion_matrix": [
           [
-            3,
-            1
+            89,
+            3
           ],
           [
-            2,
-            2
+            1,
+            32
           ]
         ],
-        "balanced_accuracy": 0.625
+        "balanced_accuracy": 0.9685441370223979
       },
-      "validation_loss": 0.7288838028907776,
-      "trainable_parameters": 303650,
+      "validation_loss": 0.1031040323972702,
+      "trainable_parameters": 4481570,
       "duration_seconds": 253.78598590000001,
       "checkpoint": "models/four_model_validation_tuning_round4_seed2031_lowdrop_noaug/custom_cnn/selected.pt",
-      "checkpoint_sha256": "82fea316fc852b91ff5d02f2b973e8b296cd89d512b17b6c9d2f87936924d590",
+      "checkpoint_sha256": "4bf32c2c97a96401c2098ba5baed3e6e059af26fb0ef4f4efba1d48bd2317f70",
       "manifest_sha256": null,
-      "selection_round": "seed2031_lowdrop_noaug"
+      "selection_round": "seed42_reproduced_image_level_70_15_15",
+      "dataset": "Irfan Sheriff Parkinson\u2019s Brain MRI Dataset (Kaggle; 831 2D images)",
+      "evaluation_protocol": "Stratified image-level 70/15/15 split, seed 42 (582/125/124). No verified participant IDs; this validation result is not patient-level and is not directly comparable to participant-held-out results."
     },
     "hybrid_cnn_transformer": {
       "model": "hybrid_cnn_transformer",
