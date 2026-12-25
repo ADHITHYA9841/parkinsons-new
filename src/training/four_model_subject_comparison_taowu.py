@@ -200,8 +200,8 @@ def model_selection_score(metrics, loss):
     return (metrics["balanced_accuracy"], metrics["roc_auc"] or 0.0, -loss)
 
 
-def complete_metrics(labels, scores):
-    metrics = classification_metrics(labels, scores)
+def complete_metrics(labels, scores, threshold=0.5):
+    metrics = classification_metrics(labels, scores, threshold=threshold)
     metrics["balanced_accuracy"] = (metrics["sensitivity"] + metrics["specificity"]) / 2
     return metrics
 
@@ -325,25 +325,69 @@ def metric_value(y,p,name):
     return metrics["accuracy" if name=="accuracy" else name]
 
 
-def evaluate_test(rows, selection):
+def evaluate_test(rows, selection, threshold=0.5):
     test=[r for r in rows if r["split"]=="test"]
+    if not test:
+        raise ValueError("The participant-held-out test split is empty.")
     outputs={}
     for name,record in selection.items():
         if file_sha256(Path(record["checkpoint"]))!=record["checkpoint_sha256"]:raise ValueError(f"Checkpoint changed: {name}")
         ckpt=torch.load(record["checkpoint"],map_location="cpu",weights_only=True);model=build_model(ckpt["config"],initialize_pretrained=False);model.load_state_dict(ckpt["model_state_dict"])
-        y,p,loss=evaluate(model,test,name,4);metrics=complete_metrics(y,p)
+        y,p,loss=evaluate(model,test,name,4);metrics=complete_metrics(y,p,threshold=threshold)
         metrics["cross_entropy"]=loss;metrics["subjects"]=len(y)
         metrics["accuracy_bootstrap_95_ci"]=bootstrap_ci(y,p,"accuracy")
         metrics["roc_auc_bootstrap_95_ci"]=bootstrap_ci(y,p,"roc_auc")
         for source in sorted({r["source"] for r in test}):
-            mask=np.array([r["source"]==source for r in test]);metrics.setdefault("by_source",{})[source]=complete_metrics(y[mask],p[mask])
+            mask=np.array([r["source"]==source for r in test]);metrics.setdefault("by_source",{})[source]=complete_metrics(y[mask],p[mask],threshold=threshold)
         outputs[name]={"metrics":metrics,"predictions":[{"source":r["source"],"subject":r["subject"],"label":r["label"],"probability_parkinson":float(q)} for r,q in zip(test,p)]}
         with (OUT/f"{name}_test_predictions.csv").open("w",newline="",encoding="utf-8") as f:
             writer=csv.DictWriter(f,fieldnames=["source","subject","label","probability_parkinson","predicted_label"]);writer.writeheader()
-            for row,score in zip(test,p):writer.writerow({"source":row["source"],"subject":row["subject"],"label":row["label"],"probability_parkinson":float(score),"predicted_label":int(score>=.5)})
+            for row,score in zip(test,p):writer.writerow({"source":row["source"],"subject":row["subject"],"label":row["label"],"probability_parkinson":float(score),"predicted_label":int(score>=threshold)})
         generate_explanations(model,test,name,record["config"])
     (OUT/"test_results.json").write_text(json.dumps(outputs,indent=2),encoding="utf-8")
     return outputs
+
+
+def save_final_test_metrics(results, test_split, manifest_hash, threshold):
+    """Write a compact, explicit metrics record for the final held-out test run."""
+    required_models = {"custom_cnn", "hybrid_cnn_transformer", "resnet18", "efficientnet_b0"}
+    if set(results) != required_models:
+        missing = sorted(required_models - set(results))
+        unexpected = sorted(set(results) - required_models)
+        raise ValueError(f"Expected final metrics for all four models; missing={missing}, unexpected={unexpected}")
+
+    metric_fields = ("accuracy", "precision", "recall", "sensitivity", "specificity", "f1", "roc_auc")
+    models = {}
+    for name, result in sorted(results.items()):
+        metrics = result["metrics"]
+        missing_fields = [field for field in metric_fields if field not in metrics]
+        if missing_fields:
+            raise ValueError(f"Final test metrics for {name} are missing: {missing_fields}")
+        models[name] = {
+            **{field: float(metrics[field]) for field in metric_fields},
+            "threshold": float(threshold),
+            "test_subjects": int(metrics.get("subjects", test_split["subjects"])),
+            "confusion_matrix": metrics.get("confusion_matrix"),
+            "cross_entropy": metrics.get("cross_entropy"),
+        }
+
+    record = {
+        "dataset": "Tao Wu PD MRI processed cohort",
+        "evaluation_unit": "participant",
+        "split": "held-out test",
+        "manifest_sha256": manifest_hash,
+        "test_split": test_split,
+        "models": models,
+    }
+    (OUT / "final_test_metrics.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+
+    fields = ["model", "test_subjects", "threshold", *metric_fields, "cross_entropy"]
+    with (OUT / "final_test_metrics.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for name, metrics in models.items():
+            writer.writerow({"model": name, **{field: metrics.get(field) for field in fields if field != "model"}})
+    return record
 
 
 def generate_explanations(model,test,name,config):
@@ -411,6 +455,8 @@ def run(run_id=RUN_ID):
     if OUT.exists() or MODELS.exists():raise FileExistsError("Comparison output exists. Choose a new run_id or archive it before rerunning.")
     OUT.mkdir(parents=True);MODELS.mkdir(parents=True)
     settings=read_settings();torch.set_num_threads(int(settings['threads']))
+    expected_models={"custom_cnn","hybrid_cnn_transformer","resnet18","efficientnet_b0"}
+    if set(settings["models"])!=expected_models:raise ValueError("The final Tao Wu run must include all four configured models.")
     manifest,subjects,manifest_hash=load_subjects();audit=dataset_audit(subjects)
     (OUT/'dataset_audit.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
     split_counts={sp:{'subjects':sum(r['split']==sp for r in subjects),'controls':sum(r['split']==sp and r['label']==0 for r in subjects),'parkinson':sum(r['split']==sp and r['label']==1 for r in subjects)} for sp in ('train','validation','test')}
@@ -420,9 +466,10 @@ def run(run_id=RUN_ID):
         result=fit_one(name,settings,subjects,manifest_hash);selections[name]=result;histories[name]=json.loads((MODELS/name/'history.json').read_text(encoding='utf-8'))
     frozen={'manifest_sha256':manifest_hash,'selection_metric':'validation balanced accuracy, then validation ROC AUC, then validation cross entropy','decision_threshold':settings['threshold'],'models':selections}
     (OUT/'selection_freeze.json').write_text(json.dumps(frozen,indent=2),encoding='utf-8')
-    results=evaluate_test(subjects,selections)
+    results=evaluate_test(subjects,selections,threshold=float(settings.get("threshold",0.5)))
+    final_test_metrics=save_final_test_metrics(results,split_counts["test"],manifest_hash,float(settings.get("threshold",0.5)))
     make_figures(histories,results,audit)
-    summary={'dataset':'Tao Wu PD MRI processed cohort only; 40 labeled participants, participant-held-out evaluation','subject_split':split_counts,'models':{n:{'selected_epoch':v['selected_epoch'],'selected_stage':v['selected_stage'],'validation':v['validation_metrics'],'test':results[n]['metrics']} for n,v in selections.items()},'audit':{k:v for k,v in audit.items() if k!='near_duplicate_examples'}}
+    summary={'dataset':'Tao Wu PD MRI processed cohort only; 40 labeled participants, participant-held-out evaluation','subject_split':split_counts,'final_test_metrics_files':['final_test_metrics.json','final_test_metrics.csv'],'final_test_manifest_sha256':final_test_metrics['manifest_sha256'],'models':{n:{'selected_epoch':v['selected_epoch'],'selected_stage':v['selected_stage'],'validation':v['validation_metrics'],'test':results[n]['metrics']} for n,v in selections.items()},'audit':{k:v for k,v in audit.items() if k!='near_duplicate_examples'}}
     (OUT/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
     print(json.dumps(summary,indent=2),flush=True)
 

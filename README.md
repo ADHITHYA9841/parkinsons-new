@@ -48,7 +48,7 @@ $env:PYTHONPATH = (Get-Location).Path
 python -c "from src.training.four_model_subject_comparison_taowu import run; run('taowu_reproduction')"
 ```
 
-Install the training dependencies first with `pip install -r requirements-training.txt`. A new run writes to a new output folder and does not overwrite the included checkpoints.
+Install the training dependencies first with `pip install -r requirements-training.txt`. A new run writes to a new output folder and does not overwrite the included checkpoints. After training and validation-based checkpoint selection, it evaluates all four models on the held-out participant test split and saves `final_test_metrics.json` and `final_test_metrics.csv` beside the run’s `summary.json`. The exports include accuracy, precision, recall, sensitivity, specificity, F1-score, ROC-AUC, threshold, test subject count, and the split manifest hash.
 
 ## Known limitation
 
