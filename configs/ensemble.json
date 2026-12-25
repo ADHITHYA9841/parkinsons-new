@@ -1,0 +1,28 @@
+{
+  "models": [
+    "custom_cnn",
+    "hybrid_cnn_transformer",
+    "resnet18",
+    "efficientnet_b0"
+  ],
+  "weights": {
+    "custom_cnn": 0.24268759336868662,
+    "hybrid_cnn_transformer": 0.24352443073581675,
+    "resnet18": 0.2589791247998073,
+    "efficientnet_b0": 0.25480885109568924
+  },
+  "weight_method": "Normalized inverse validation cross-entropy; held-out test is not used for weighting.",
+  "threshold": 0.5,
+  "abstain_margin": 0.01,
+  "minimum_models": 3,
+  "validation_losses": {
+    "custom_cnn": 0.6926668286323547,
+    "hybrid_cnn_transformer": 0.6902865767478943,
+    "resnet18": 0.6490934193134308,
+    "efficientnet_b0": 0.6597166657447815
+  },
+  "validation_subjects": 8,
+  "validation_coverage": null,
+  "validation_selective_accuracy": null,
+  "validation_selective_balanced_accuracy": null
+}

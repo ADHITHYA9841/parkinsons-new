@@ -1,0 +1,371 @@
+{
+  "source": "Tao Wu Parkinson's disease MRI (CONP Taowu; CC BY-NC-SA)",
+  "source_root": "C:\\mri_pd_cohort_extension\\taowu\\extracted\\taowu",
+  "subjects": [
+    {
+      "source": "taowu",
+      "subject": "sub-control032062",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032062.npz",
+      "sha256": "38a2cc24f7ceb3a48b45ae97f6512e265c78eac103a27e9a0f9f8dcd362dc77c",
+      "source_sha256": "02f8aace055f6105b8b01952f6abff2ddb3127d81450bad8c789289c143e1550",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032059",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032059.npz",
+      "sha256": "b69e10c1a0789a69a7f6aa9e765c08f1ce45092f3f596799e3250f1f6878b394",
+      "source_sha256": "d5b82f47d065050a84375cf30476fa530f058b2adfe79d3489feaa55aeac4f2a",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032057",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032057.npz",
+      "sha256": "8732864ca7125639324c0b1afba48c4228cc92bf0940b6dffc08152421873643",
+      "source_sha256": "098a5e8d607702efa10c54cb7ccac46588fbba2997449c8a3759be461af51acc",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032058",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032058.npz",
+      "sha256": "d1c0768e8e419204df1e61b86d9be16a21e15f6a07228425b1ee7663e13d8f81",
+      "source_sha256": "ca7f476393fda7791e512f83d9eee19ebdaf203b0c3b44b7c3d368f9acec7dfa",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032070",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032070.npz",
+      "sha256": "5c795a192dce69dc426167b516300190b18c18d3fd4e2bbb6c7fb6563bd54fb4",
+      "source_sha256": "e8bd6ae91778ed30e1d044e9251bcfac313476801ae0c227b312464ea1dfde19",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032061",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032061.npz",
+      "sha256": "9374ae5a6e5796b457b5db389f1cb54a2af4ca2837ca30eab9c6381470bc18e3",
+      "source_sha256": "72b4fd88f7d099c156a25491187904763e22eb38d09c28383f01883d80da6f36",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032068",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032068.npz",
+      "sha256": "b75250281676dfe891ebae00e7f0ded92402f847093aabe52c711bcbad0d291b",
+      "source_sha256": "259c77473ffec5ef539956cda88ebe3f8e6d6a0217925863e9d426e92502a984",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032064",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032064.npz",
+      "sha256": "be14e96eae73bd9e780fd7cbc898dd18dee99672db77965b1b3905ab3beeeef6",
+      "source_sha256": "d92d7159153212bd7f5893bd303709512f05c1aa04566bf58c7e68fa5ca7f944",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032075",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032075.npz",
+      "sha256": "524e0ff71829404c036fb7c0b37c422b60e18f99d3a3dce5ceda358e02c17563",
+      "source_sha256": "caccef004f53ad4ce00504a5bd6b4601429b4c428c6d0fcc50ff4ac9556cfe54",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032063",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032063.npz",
+      "sha256": "4441d33316d6f0e5d82c0f5c47d238f4586940aef2610d42985698d9e72d32b4",
+      "source_sha256": "01d8e95a0c3c1d90186eba536f1d5ef298b4bfd310bb1cc8b0e30de458c2282e",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032065",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032065.npz",
+      "sha256": "ce8e5859a9217a008bab2e87074233c6694b24d33efbb46283834acfcfe77c8c",
+      "source_sha256": "507cfdc45694ec6ac92917515c2a1306eed16af14ef8347d823c04eb58411e53",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032069",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032069.npz",
+      "sha256": "350b2d029496f0b5fa0a6c80aabbfdf320756e485995be4592f0f3654632643a",
+      "source_sha256": "e20b1b8d6268365df3270cf1165cd08338aca02bdb8af29d951c48bf3a649af3",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032066",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032066.npz",
+      "sha256": "f288d2f71aa89dfd44ac6b59ef29d91b9a0719565856eae28b3c2ad1d22c6db1",
+      "source_sha256": "667186a4e314e357e19fb630178584b5fd4f8e26205f977816cd0e0df41e58b3",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032072",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032072.npz",
+      "sha256": "b3afa26bd81b056e7baa5803c928eee235164c085a173c3f2ec98c2ffe95ca07",
+      "source_sha256": "6523cbda9248f0117014d02a44811eee13b3ea4132b79413438ed5ac124821a2",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032071",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032071.npz",
+      "sha256": "a4d751749f5c83772f74d5af087b5d3208ec7489399a0b39e9b47e25ec63c7ff",
+      "source_sha256": "1561a0af7a6f224e3c858fbad7473ce03f2cc808f03b6bdd6410ab393ab401d3",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032076",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032076.npz",
+      "sha256": "fad957013ff51998f9957173a6b3788eb985f5284f8e7f92b758b386aaae2b91",
+      "source_sha256": "0af9445b29951ff0eddc2f49e0fce10582695628a2ccf84eaf09fc9f839f2cb7",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032074",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032074.npz",
+      "sha256": "958dba2c64de950608ed910ed1b72edb33a3c9ececaaa78059487d40db1e76f8",
+      "source_sha256": "1b0c60d90e7448029d7f250727f76d98fbc419f2878674e1e463025b2b381ffa",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032073",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032073.npz",
+      "sha256": "eed07759587838886b140959612c026a66f3055cea90f0e34f51808aec6bafc4",
+      "source_sha256": "8a122eb429413b7dc47c74d039d6cc25e2cbdb6f7725f9e8ee6b9258ba7a8d4f",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032067",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032067.npz",
+      "sha256": "f4e563dcdb8a8b5414a9a53b0eee854aa9fcf63f5e518914c803ed5cfec99dbb",
+      "source_sha256": "e122f456966949b8ff06a3c1714bd0c3e6877400eb29089d9dd9b1c5500e6b89",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-control032060",
+      "label": 0,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-control032060.npz",
+      "sha256": "1b89e29e9734702fd91a563b0b6f21623d685c90b209be223a2ef23f0409d44a",
+      "source_sha256": "dc284c9de2cfec2f7e9eaf3f990e735149369b1339d10ebdb6f87336725a40c6",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032089",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032089.npz",
+      "sha256": "22fb6fd5160f18bed94787c11302b51ed37cad2decf7e4ddea6936c505db34d5",
+      "source_sha256": "e2a50867bc2a7a83e79a19a6c03f6a8e953016a2f5534cbe0e674c8e82aa4242",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032078",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032078.npz",
+      "sha256": "a2b9d273ab66caecbab1ab4b06292be56088acf04c526cb0ffc3cdfcff695763",
+      "source_sha256": "ab382cf5faf00689166c2ae6c6af400f6eb3c4a9150c367cffd92cd3730d3b59",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032088",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032088.npz",
+      "sha256": "8c3799d082be4ee61a21166e5aab72e245a23d340beb0f249e18ef56bba66199",
+      "source_sha256": "a39cc7496d4b0c15eab88a8a3059da4304f3657ed1a07b2bffec0cc3134e9d6e",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032092",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032092.npz",
+      "sha256": "e741fd1b93832080c81da4d91c95a932e005762ab984e4d222291d1249fc3ba4",
+      "source_sha256": "9f5bb78bf77a68fc4d7c0e02b457fed89b86bc599aacdf72eeb706a20cded939",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032095",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032095.npz",
+      "sha256": "b28bad02925c401b9050975a695e54f06f058b14b20c791111591806c7b2976b",
+      "source_sha256": "76e7268c591578a251c88688a5e44ab38f09db60b01cb74fefce3d5d2cd671f4",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032085",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032085.npz",
+      "sha256": "7189c46ad7b9f27becdb5d65e7d2ad1c89e1b041e0ea31e740843903e4ca6c50",
+      "source_sha256": "38de13c26abe79606c558ff2a859bf19b7330414f2733f02c9b469f0ffc1d067",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032079",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032079.npz",
+      "sha256": "ff3422af886e8e45220e70e352f902689ec5292fd4a70913904cb913baebe477",
+      "source_sha256": "8f37d2e55dd6d818e0182e66675adb72543e741eed9dc31093febcf71a197b26",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032081",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032081.npz",
+      "sha256": "84bcfe6146714463f66add655dfba5e1c722c8571e3658ac48eff4d8ade681b1",
+      "source_sha256": "2c63c62f2015d4268b27f1b4e7835db4ee7b5f6c78439054a3168b9bc146daec",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032083",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032083.npz",
+      "sha256": "8994e94b9a3b5b1844582678664b1e12f17aa9820e7dc13e29974161f623a159",
+      "source_sha256": "8b26f341153239377d8f20f36a2d76c46693241cb7b29523f0249488993943c7",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032094",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032094.npz",
+      "sha256": "61ab4d29b23bc7bc2865411f60779059395549d14408c96fd6a9490b6bde4b94",
+      "source_sha256": "b09e5ab8b19e0c4b5d165319f683a9df15153799178d7f1f15e7bb36f5433383",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032082",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032082.npz",
+      "sha256": "f747808b6ba5fe777d48c1ccb2cc335387c56711802fbcba50e538b94f8864b1",
+      "source_sha256": "ab5f3504bea106426758e7db483872987d275c301f64750d44d5cbba34a92fec",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032093",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032093.npz",
+      "sha256": "9d101affc47b34ad259b455b4d1d306554a64f370086e98a39eb9fad09b5a8d9",
+      "source_sha256": "1184e508adc0402ea48196a313851d968bbf7a563fea25768f93de2c22b72f7a",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032084",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032084.npz",
+      "sha256": "e95dbb2804d3c1aa0e811c3cbb7cc7a371942f76bae351a853ca2a2bd9166c43",
+      "source_sha256": "05012a6fbda31c9e3d78804b5e7d3704ac440c7b82117af2829ffd2ac3be5ef5",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032087",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032087.npz",
+      "sha256": "29a8db60c4c714e630a0b08e8125b0eab19b04cb9ff2abea2c8bf24dae0d3d1b",
+      "source_sha256": "0dae4124c0dbabee1ed830e85d309ecd58b049825e5c36f7d800dd18a4c05097",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032090",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032090.npz",
+      "sha256": "4d3e4d1662999864be4a3ff4f8eed0a7de2ee605ce5a0596a6afea93d9b5ca3a",
+      "source_sha256": "f57772e1c0f86165866d69138a816d8236b4ad88ce047000a327cc9d7747c864",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032077",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032077.npz",
+      "sha256": "a3fcede347f0a75ebcb691113671c47c44ed7460f0d6c2cc7b21039ae77dadf7",
+      "source_sha256": "a619ef352119b4c7dace7b6f956a928c19ff0c40d69eb737dd2fd3f2abc2506c",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032091",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032091.npz",
+      "sha256": "d58a7b0867e89ed44935ff509ce90a0fa61ab08d66956fcc242de599a54ebc48",
+      "source_sha256": "d5b2af712c461567b6525f55ee03e1e5192223d5150e9e068ce6305b0fe4a03f",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032096",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032096.npz",
+      "sha256": "3c1b638c1789300206f4a0724dd64ab0d93b4e382b3c0d8497834996abc1f1cc",
+      "source_sha256": "a2572e522f749266d3e4683a18223632627d3153fdc30f3f865fdce591d18ecc",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032086",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032086.npz",
+      "sha256": "56a47428e0d1aacb298b812b74b66e6d8ba4b48eb40fcf45c6e35b97473ff21e",
+      "source_sha256": "11171f83fd3a5f95687b945db6ecdf0f2858f89242a5541c5d51371ee349f5dd",
+      "split": "pending"
+    },
+    {
+      "source": "taowu",
+      "subject": "sub-patient032080",
+      "label": 1,
+      "path": "data/external/taowu_pd_mri/processed/taowu_sub-patient032080.npz",
+      "sha256": "73a2f7db9997411c6341af930ad5081b69643ed206ae561f9e7ccbf54f593635",
+      "source_sha256": "dae29b9f4bf65a56528d5e19df72f8904f04a8f6d034cb6c7203f39d321116df",
+      "split": "pending"
+    }
+  ],
+  "count_by_label": {
+    "control": 20,
+    "parkinson": 20
+  },
+  "split_status": "Prepared; merge with project participant cohort and create one fixed group split before training."
+}

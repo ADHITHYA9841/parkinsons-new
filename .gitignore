@@ -1,0 +1,62 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv*/
+venv/
+env/
+work/
+logs/*
+!logs/.gitkeep
+*.log
+.env
+.DS_Store
+
+# Local datasets, uploads, splits, and derived files
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/data/splits/*
+!/data/splits/.gitkeep
+/data/external/
+/data/additional_images/
+/data/raw_expanded/
+
+# Trained weights and runtime artifacts
+/models/**/*.pt
+/models/**/*.pth
+/models/**/*.onnx
+/models/**/*.h5
+/models/**/*.keras
+/models/**/*.joblib
+/models/**/*.pkl
+/models/**/checkpoints/
+/output/
+
+# Generated evaluation, plots, and explanation outputs
+/reports/figures/*
+!/reports/figures/.gitkeep
+/reports/gradcam/*
+!/reports/gradcam/.gitkeep
+/reports/evaluation/*
+!/reports/evaluation/.gitkeep
+/experiments/*
+!/experiments/.gitkeep
+/tmp/
+
+# Local experiment manifests and training histories
+/models/**/history.json
+/models/**/experiment.json
+
+# Include the exact cohort and final artifacts used in the published comparison
+!/data/external/
+!/data/external/taowu_pd_mri/
+!/data/external/taowu_pd_mri/**
+!/models/four_model_subject_comparison_parkinsons_new_final/
+!/models/four_model_subject_comparison_parkinsons_new_final/**
+!/reports/evaluation/four_model_subject_comparison_parkinsons_new_final/
+!/reports/evaluation/four_model_subject_comparison_parkinsons_new_final/**

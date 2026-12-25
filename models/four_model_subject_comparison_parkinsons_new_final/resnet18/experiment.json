@@ -1,0 +1,63 @@
+{
+  "model": "resnet18",
+  "config": {
+    "model": {
+      "name": "resnet18",
+      "num_classes": 2,
+      "dropout": 0.45,
+      "input_channels": 3,
+      "transfer_learning": {
+        "pretrained": true,
+        "weights": "IMAGENET1K_V1",
+        "freeze_backbone": false
+      }
+    },
+    "preprocessing": {
+      "image_size": [
+        128,
+        128
+      ],
+      "grayscale": false,
+      "normalize": "imagenet",
+      "input_normalization": "imagenet"
+    },
+    "inference": {
+      "threshold": 0.5,
+      "uncertainty_margin": 0.1
+    }
+  },
+  "selected_epoch": 1,
+  "selected_stage": "fine_tune",
+  "validation_metrics": {
+    "accuracy": 0.75,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "sensitivity": 1.0,
+    "specificity": 0.5,
+    "f1": 0.8,
+    "roc_auc": 0.8125,
+    "average_precision": 0.7666666666666666,
+    "threshold": 0.5,
+    "true_negative": 2,
+    "false_positive": 2,
+    "false_negative": 0,
+    "true_positive": 4,
+    "confusion_matrix": [
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "balanced_accuracy": 0.75
+  },
+  "validation_loss": 0.6490934193134308,
+  "trainable_parameters": 8394754,
+  "duration_seconds": 36.39077660000021,
+  "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/resnet18/selected.pt",
+  "checkpoint_sha256": "a4ea1a5032764e51dfbe6ecb31ddf9f91355235658e5ea0dbea6a3373bf63361",
+  "manifest_sha256": "00f93daae71641dd3218ca1b41a69de33b9c94330a12a00560bd101dad5dbc2d"
+}

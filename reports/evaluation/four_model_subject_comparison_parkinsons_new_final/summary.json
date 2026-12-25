@@ -1,0 +1,427 @@
+{
+  "dataset": "Tao Wu PD MRI processed cohort only; 40 participants, 20 controls and 20 Parkinson participants. Other MRI datasets were not used in this training run.",
+  "subject_split": {
+    "train": {
+      "subjects": 24,
+      "controls": 12,
+      "parkinson": 12
+    },
+    "validation": {
+      "subjects": 8,
+      "controls": 4,
+      "parkinson": 4
+    },
+    "test": {
+      "subjects": 8,
+      "controls": 4,
+      "parkinson": 4
+    }
+  },
+  "models": {
+    "custom_cnn": {
+      "selected_epoch": 5,
+      "selected_stage": "full_model",
+      "validation": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "roc_auc": 0.625,
+        "average_precision": 0.6172619047619048,
+        "threshold": 0.5,
+        "true_negative": 4,
+        "false_positive": 0,
+        "false_negative": 4,
+        "true_positive": 0,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "balanced_accuracy": 0.5
+      },
+      "test": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "average_precision": 0.5630952380952381,
+        "threshold": 0.5,
+        "true_negative": 4,
+        "false_positive": 0,
+        "false_negative": 4,
+        "true_positive": 0,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "balanced_accuracy": 0.5,
+        "cross_entropy": 0.6944772005081177,
+        "subjects": 8,
+        "accuracy_bootstrap_95_ci": [
+          0.125,
+          0.875
+        ],
+        "roc_auc_bootstrap_95_ci": [
+          0.0,
+          1.0
+        ],
+        "by_source": {
+          "taowu": {
+            "accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sensitivity": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "roc_auc": 0.5,
+            "average_precision": 0.5630952380952381,
+            "threshold": 0.5,
+            "true_negative": 4,
+            "false_positive": 0,
+            "false_negative": 4,
+            "true_positive": 0,
+            "confusion_matrix": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "balanced_accuracy": 0.5
+          }
+        }
+      }
+    },
+    "hybrid_cnn_transformer": {
+      "selected_epoch": 5,
+      "selected_stage": "full_model",
+      "validation": {
+        "accuracy": 0.625,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "sensitivity": 0.5,
+        "specificity": 0.75,
+        "f1": 0.5714285714285715,
+        "roc_auc": 0.75,
+        "average_precision": 0.7041666666666666,
+        "threshold": 0.5,
+        "true_negative": 3,
+        "false_positive": 1,
+        "false_negative": 2,
+        "true_positive": 2,
+        "confusion_matrix": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "balanced_accuracy": 0.625
+      },
+      "test": {
+        "accuracy": 0.25,
+        "precision": 0.25,
+        "recall": 0.25,
+        "sensitivity": 0.25,
+        "specificity": 0.25,
+        "f1": 0.25,
+        "roc_auc": 0.25,
+        "average_precision": 0.48392857142857143,
+        "threshold": 0.5,
+        "true_negative": 1,
+        "false_positive": 3,
+        "false_negative": 3,
+        "true_positive": 1,
+        "confusion_matrix": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "balanced_accuracy": 0.25,
+        "cross_entropy": 0.6965126991271973,
+        "subjects": 8,
+        "accuracy_bootstrap_95_ci": [
+          0.0,
+          0.625
+        ],
+        "roc_auc_bootstrap_95_ci": [
+          0.0,
+          0.75
+        ],
+        "by_source": {
+          "taowu": {
+            "accuracy": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "sensitivity": 0.25,
+            "specificity": 0.25,
+            "f1": 0.25,
+            "roc_auc": 0.25,
+            "average_precision": 0.48392857142857143,
+            "threshold": 0.5,
+            "true_negative": 1,
+            "false_positive": 3,
+            "false_negative": 3,
+            "true_positive": 1,
+            "confusion_matrix": [
+              [
+                1,
+                3
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "balanced_accuracy": 0.25
+          }
+        }
+      }
+    },
+    "resnet18": {
+      "selected_epoch": 1,
+      "selected_stage": "fine_tune",
+      "validation": {
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.8,
+        "roc_auc": 0.8125,
+        "average_precision": 0.7666666666666666,
+        "threshold": 0.5,
+        "true_negative": 2,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_positive": 4,
+        "confusion_matrix": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.75
+      },
+      "test": {
+        "accuracy": 0.75,
+        "precision": 0.75,
+        "recall": 0.75,
+        "sensitivity": 0.75,
+        "specificity": 0.75,
+        "f1": 0.75,
+        "roc_auc": 0.8125,
+        "average_precision": 0.9151785714285714,
+        "threshold": 0.5,
+        "true_negative": 3,
+        "false_positive": 1,
+        "false_negative": 1,
+        "true_positive": 3,
+        "confusion_matrix": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "balanced_accuracy": 0.75,
+        "cross_entropy": 0.6111434698104858,
+        "subjects": 8,
+        "accuracy_bootstrap_95_ci": [
+          0.375,
+          1.0
+        ],
+        "roc_auc_bootstrap_95_ci": [
+          0.33333333333333337,
+          1.0
+        ],
+        "by_source": {
+          "taowu": {
+            "accuracy": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "sensitivity": 0.75,
+            "specificity": 0.75,
+            "f1": 0.75,
+            "roc_auc": 0.8125,
+            "average_precision": 0.9151785714285714,
+            "threshold": 0.5,
+            "true_negative": 3,
+            "false_positive": 1,
+            "false_negative": 1,
+            "true_positive": 3,
+            "confusion_matrix": [
+              [
+                3,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "balanced_accuracy": 0.75
+          }
+        }
+      }
+    },
+    "efficientnet_b0": {
+      "selected_epoch": 5,
+      "selected_stage": "head",
+      "validation": {
+        "accuracy": 0.625,
+        "precision": 0.6,
+        "recall": 0.75,
+        "sensitivity": 0.75,
+        "specificity": 0.5,
+        "f1": 0.6666666666666665,
+        "roc_auc": 0.625,
+        "average_precision": 0.7104166666666667,
+        "threshold": 0.5,
+        "true_negative": 2,
+        "false_positive": 2,
+        "false_negative": 1,
+        "true_positive": 3,
+        "confusion_matrix": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "balanced_accuracy": 0.625
+      },
+      "test": {
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.8,
+        "roc_auc": 0.9375,
+        "average_precision": 0.94375,
+        "threshold": 0.5,
+        "true_negative": 2,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_positive": 4,
+        "confusion_matrix": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.75,
+        "cross_entropy": 0.5872323513031006,
+        "subjects": 8,
+        "accuracy_bootstrap_95_ci": [
+          0.375,
+          1.0
+        ],
+        "roc_auc_bootstrap_95_ci": [
+          0.6666666666666666,
+          1.0
+        ],
+        "by_source": {
+          "taowu": {
+            "accuracy": 0.75,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "sensitivity": 1.0,
+            "specificity": 0.5,
+            "f1": 0.8,
+            "roc_auc": 0.9375,
+            "average_precision": 0.94375,
+            "threshold": 0.5,
+            "true_negative": 2,
+            "false_positive": 2,
+            "false_negative": 0,
+            "true_positive": 4,
+            "confusion_matrix": [
+              [
+                2,
+                2
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            "balanced_accuracy": 0.75
+          }
+        }
+      }
+    }
+  },
+  "audit": {
+    "unit": "subject; each subject has five sampled slices",
+    "subject_counts_by_split_source_label": {
+      "train": {
+        "taowu_label0": 12,
+        "taowu_label1": 12
+      },
+      "validation": {
+        "taowu_label0": 4,
+        "taowu_label1": 4
+      },
+      "test": {
+        "taowu_label0": 4,
+        "taowu_label1": 4
+      }
+    },
+    "subject_overlap_checks": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "sampled_slice_count": 200,
+    "exact_duplicate_slice_groups": 0,
+    "exact_duplicate_slice_pairs": 0,
+    "cross_subject_near_duplicate_pairs_corr_ge_0_99": 0,
+    "cross_split_near_duplicate_pairs_corr_ge_0_99": 0,
+    "near_duplicate_method": "32x32 grayscale thumbnail Pearson correlation >= 0.99; candidates require manual review"
+  },
+  "portable_split_manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1"
+}

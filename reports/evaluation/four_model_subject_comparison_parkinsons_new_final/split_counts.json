@@ -1,0 +1,21 @@
+{
+  "manifest_sha256": "00f93daae71641dd3218ca1b41a69de33b9c94330a12a00560bd101dad5dbc2d",
+  "seed": 90210,
+  "split_counts": {
+    "train": {
+      "subjects": 24,
+      "controls": 12,
+      "parkinson": 12
+    },
+    "validation": {
+      "subjects": 8,
+      "controls": 4,
+      "parkinson": 4
+    },
+    "test": {
+      "subjects": 8,
+      "controls": 4,
+      "parkinson": 4
+    }
+  }
+}

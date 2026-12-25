@@ -1,0 +1,17 @@
+seed: 2026
+threads: 2
+image_size: 128
+epochs: 24
+head_epochs: 8
+fine_tune_epochs: 10
+patience: 5
+subject_batch_size: 4
+head_learning_rate: 0.0005
+custom_learning_rate: 0.00025
+backbone_learning_rate: 0.000015
+weight_decay: 0.001
+rotation_degrees: 4
+translation_fraction: 0.025
+threshold: 0.5
+models: [custom_cnn, hybrid_cnn_transformer, resnet18, efficientnet_b0]
+weights: IMAGENET1K_V1

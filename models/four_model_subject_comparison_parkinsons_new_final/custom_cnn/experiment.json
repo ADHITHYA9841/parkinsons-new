@@ -1,0 +1,67 @@
+{
+  "model": "custom_cnn",
+  "config": {
+    "model": {
+      "name": "custom_cnn",
+      "num_classes": 2,
+      "dropout": 0.45,
+      "input_channels": 1,
+      "architecture": {
+        "conv_channels": [
+          32,
+          64,
+          128
+        ],
+        "dense_units": 128,
+        "pooling": "adaptive"
+      }
+    },
+    "preprocessing": {
+      "image_size": [
+        128,
+        128
+      ],
+      "grayscale": true,
+      "normalize": "minmax",
+      "input_normalization": "symmetric"
+    },
+    "inference": {
+      "threshold": 0.5,
+      "uncertainty_margin": 0.1
+    }
+  },
+  "selected_epoch": 5,
+  "selected_stage": "full_model",
+  "validation_metrics": {
+    "accuracy": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "sensitivity": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "roc_auc": 0.625,
+    "average_precision": 0.6172619047619048,
+    "threshold": 0.5,
+    "true_negative": 4,
+    "false_positive": 0,
+    "false_negative": 4,
+    "true_positive": 0,
+    "confusion_matrix": [
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "balanced_accuracy": 0.5
+  },
+  "validation_loss": 0.6926668286323547,
+  "trainable_parameters": 303650,
+  "duration_seconds": 253.78598590000001,
+  "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/custom_cnn/selected.pt",
+  "checkpoint_sha256": "ffc73cf6da94acf3029058b34b9acaccb7270bd5380a338fd996c33d67391a2e",
+  "manifest_sha256": "00f93daae71641dd3218ca1b41a69de33b9c94330a12a00560bd101dad5dbc2d"
+}
