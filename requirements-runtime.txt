@@ -3,6 +3,7 @@ pandas>=2.2
 Pillow>=10.0
 PyYAML>=6.0
 torch>=2.3
+torchvision>=0.29
 streamlit>=1.35
 opencv-python-headless>=4.9
 reportlab>=4.2
