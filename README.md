@@ -29,7 +29,7 @@ Weights, training histories, and selection details are under `models/four_model_
 
 This training run used only the included processed Tao Wu Parkinson MRI cohort: 40 participants (20 controls and 20 Parkinson participants), represented by five sampled 2D slices per participant. Attribution and license information are in `data/external/taowu_pd_mri/ATTRIBUTION.md`. The included split manifest is participant-level and project-relative.
 
-The held-out test set contains eight participants (four per class). Test accuracy was 50% for Custom CNN, 25% for CNN–Transformer, 75% for ResNet18, and 75% for EfficientNet-B0. These estimates are highly uncertain because of the small test cohort. Full results, confidence intervals, participant predictions, audit output, and graphs are under `reports/evaluation/four_model_subject_comparison_parkinsons_new_final/`. See `FINAL_RESULTS.md` for interpretation.
+The held-out test set contains eight participants (four per class). The initial frozen checkpoints scored 50% for Custom CNN, 25% for CNN–Transformer, and 75% for both ResNet18 and EfficientNet-B0. Those historical test scores do not apply to the subsequently tuned active checkpoints. Three additional training settings per architecture were compared using validation data only; the active checkpoint results are recorded in `reports/evaluation/validation_tuning_round3/FINAL_TUNING.md`. The test set was not accessed again after tuning.
 
 The participant split was fixed before fitting. Model/checkpoint selection used training and validation only; the held-out test partition was evaluated after selection. A fresh test run should not be used to tune the models.
 

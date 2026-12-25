@@ -119,7 +119,7 @@ def dataset_audit(subjects):
 
 
 def model_config(name, settings):
-    common = {"model": {"name": name, "num_classes": 2, "dropout": 0.45},
+    common = {"model": {"name": name, "num_classes": 2, "dropout": float(settings.get("dropout", 0.45))},
               "preprocessing": {"image_size": [settings["image_size"], settings["image_size"]], "grayscale": True, "normalize": "minmax", "input_normalization": "symmetric"}}
     if name == "custom_cnn":
         common["model"].update(input_channels=1, architecture={"conv_channels": [32, 64, 128], "dense_units": 128, "pooling": "adaptive"})

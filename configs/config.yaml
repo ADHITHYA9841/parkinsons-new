@@ -133,9 +133,9 @@ training:
 inference:
   threshold: 0.50
   uncertainty_margin: 0.10
-  model_path: models/four_model_subject_comparison_parkinsons_new_final/custom_cnn/selected.pt
-  ensemble_model_paths: [models/four_model_subject_comparison_parkinsons_new_final/custom_cnn/selected.pt, models/four_model_subject_comparison_parkinsons_new_final/hybrid_cnn_transformer/selected.pt, models/four_model_subject_comparison_parkinsons_new_final/resnet18/selected.pt, models/four_model_subject_comparison_parkinsons_new_final/efficientnet_b0/selected.pt]
-  ensemble_model_weights: [0.2426875934, 0.2435244307, 0.2589791248, 0.2548088511]
+  model_path: models/four_model_validation_tuning_round2_seed2027_dropout030/custom_cnn/selected.pt
+  ensemble_model_paths: [models/four_model_validation_tuning_round2_seed2027_dropout030/custom_cnn/selected.pt, models/four_model_validation_tuning_round3_seed2029_dropout040_moderate_aug/hybrid_cnn_transformer/selected.pt, models/four_model_subject_comparison_parkinsons_new_final/resnet18/selected.pt, models/four_model_validation_tuning_round2_seed2027_dropout030/efficientnet_b0/selected.pt]
+  ensemble_model_weights: [0.2327370623, 0.2334504053, 0.2485929282, 0.2852196041]
 
 gradcam:
   layer_name: auto

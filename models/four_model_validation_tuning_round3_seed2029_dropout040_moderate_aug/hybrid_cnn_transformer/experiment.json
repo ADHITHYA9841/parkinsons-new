@@ -1,0 +1,69 @@
+{
+  "model": "hybrid_cnn_transformer",
+  "config": {
+    "model": {
+      "name": "hybrid_cnn_transformer",
+      "num_classes": 2,
+      "dropout": 0.4,
+      "input_channels": 1,
+      "hybrid": {
+        "conv_channels": [
+          16,
+          32,
+          64
+        ],
+        "embed_dim": 64,
+        "depth": 2,
+        "num_heads": 4,
+        "mlp_ratio": 2.0
+      }
+    },
+    "preprocessing": {
+      "image_size": [
+        128,
+        128
+      ],
+      "grayscale": true,
+      "normalize": "minmax",
+      "input_normalization": "symmetric"
+    },
+    "inference": {
+      "threshold": 0.5,
+      "uncertainty_margin": 0.1
+    }
+  },
+  "selected_epoch": 10,
+  "selected_stage": "full_model",
+  "validation_metrics": {
+    "accuracy": 0.75,
+    "precision": 0.75,
+    "recall": 0.75,
+    "sensitivity": 0.75,
+    "specificity": 0.75,
+    "f1": 0.75,
+    "roc_auc": 0.625,
+    "average_precision": 0.6568452380952381,
+    "threshold": 0.5,
+    "true_negative": 3,
+    "false_positive": 1,
+    "false_negative": 1,
+    "true_positive": 3,
+    "confusion_matrix": [
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "balanced_accuracy": 0.75
+  },
+  "validation_loss": 0.6911962032318115,
+  "trainable_parameters": 119538,
+  "duration_seconds": 126.31981069999892,
+  "checkpoint": null,
+  "checkpoint_sha256": "352845030f767551458356a0b3e1d1b396109f228102c6163617365c304b6711",
+  "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1"
+}

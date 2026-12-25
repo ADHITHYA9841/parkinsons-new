@@ -505,84 +505,63 @@ def _comparison_rows(source: dict[str, Any] | list[Any] | None, metric_key: str)
 
 def _render_model_comparison() -> None:
     _page_header("Performance dashboard", "Model comparison",
-                 "Compare saved evaluations across image-grouped and participant-held-out cohorts.")
-    grouped = _read_json("reports/evaluation/best_imagegrouped_test_candidates_v1/results.json")
-    original = _read_json("reports/evaluation/image_similarity_095/summary.json")
-    nyu = _read_json("reports/evaluation/four_model_subject_comparison_v3/summary.json")
-    taowu = _read_json("reports/evaluation/four_model_subject_comparison_taowu_external_v1/summary.json")
-    tabs = st.tabs(["Kaggle image-grouped evaluation", "Participant-held-out cohorts"])
-
+                 "Validation results for the active tuned checkpoints, with earlier test results shown separately.")
+    tabs = st.tabs(["Kaggle image-grouped evaluation", "Participant-held-out evaluation"])
     with tabs[0]:
-        st.warning("The Kaggle dataset has no verified participant IDs. Its test split has prior experiment exposure; these are exploratory image-level results.")
-        current_rows = _comparison_rows(grouped, "metrics")
-        baseline_rows = _comparison_rows(original, "test_metrics")
-        if current_rows:
-            _dataframe([{ "Model": r["Model"], "Accuracy": _percent(r.get("accuracy")),
-                         "Precision": _percent(r.get("precision")), "Sensitivity": _percent(r.get("sensitivity")),
-                         "Specificity": _percent(r.get("specificity")), "F1": _percent(r.get("f1")),
-                         "ROC-AUC": f"{r['roc_auc']:.3f}" if r.get("roc_auc") is not None else "N/A" }
-                        for r in current_rows])
-            import pandas as pd
-
-            chart = pd.DataFrame([{"Model": r["Model"], "Current candidate": r.get("accuracy", 0)} for r in current_rows])
-            if baseline_rows:
-                base_by_name = {row["Model"]: row.get("test_metrics", row) for row in baseline_rows}
-                chart["Original comparison"] = [base_by_name.get(r["Model"], {}).get("accuracy", 0) for r in current_rows]
-            st.bar_chart(chart.set_index("Model"), y_label="Accuracy", x_label="Model")
-            csv_buffer = io.StringIO()
-            writer = csv.DictWriter(csv_buffer, fieldnames=["Model", "Accuracy", "Precision", "Sensitivity", "Specificity", "F1", "ROC-AUC"])
-            writer.writeheader()
-            for r in current_rows:
-                writer.writerow({"Model": r["Model"], **{key: r.get(source_key, "") for key, source_key in
-                    (("Accuracy", "accuracy"), ("Precision", "precision"), ("Sensitivity", "sensitivity"),
-                     ("Specificity", "specificity"), ("F1", "f1"), ("ROC-AUC", "roc_auc"))}})
-            st.download_button("Download grouped comparison CSV", csv_buffer.getvalue(), "image_grouped_model_comparison.csv", "text/csv")
-        else:
-            st.info("Grouped evaluation results are not available yet.")
-
+        st.info("The image-grouped Kaggle experiment is not part of this final participant-level tuning run.")
     with tabs[1]:
-        st.warning("Participant-level results are based on small cohorts. The NYU/NTUA test split has prior project exposure; Taowu is a separate held-out cohort but contains only 20 test participants.")
+        tuning = _read_json("reports/evaluation/validation_tuning_round3/validation_search.json")
+        historical = _read_json("reports/evaluation/four_model_subject_comparison_parkinsons_new_final/summary.json")
+        st.warning("Active checkpoints were selected using eight validation participants. The test set was not rerun after tuning. Historical test metrics below belong to the earlier checkpoints and do not describe the active models.")
+        selected = tuning.get("selected_by_model", {}) if isinstance(tuning, dict) else {}
         rows = []
-        for dataset_name, source in (("NYU + NTUA", nyu), ("Taowu", taowu)):
-            for record in _comparison_rows(source, "test"):
-                rows.append({"Cohort": dataset_name, "Model": record["Model"],
-                             **{key: record.get(key.lower().replace("-", "_"), record.get(key)) for key in
-                                ("accuracy", "precision", "sensitivity", "specificity", "f1", "roc_auc")}})
+        for name, record in selected.items():
+            metrics = record.get("validation_metrics", {})
+            rows.append({"Model": MODEL_LABELS.get(name, name), "Selected setting": record.get("trial", ""),
+                         "Validation accuracy": _percent(metrics.get("accuracy")),
+                         "Sensitivity": _percent(metrics.get("sensitivity")),
+                         "Specificity": _percent(metrics.get("specificity")),
+                         "F1": _percent(metrics.get("f1")),
+                         "ROC-AUC": f"{metrics['roc_auc']:.3f}" if metrics.get("roc_auc") is not None else "N/A"})
         if rows:
-            _dataframe([{ "Cohort": row["Cohort"], "Model": row["Model"], "Accuracy": _percent(row.get("accuracy")),
-                         "Precision": _percent(row.get("precision")), "Sensitivity": _percent(row.get("sensitivity")),
-                         "Specificity": _percent(row.get("specificity")), "F1": _percent(row.get("f1")),
-                         "ROC-AUC": f"{row['roc_auc']:.3f}" if row.get("roc_auc") is not None else "N/A" }
-                        for row in rows])
+            _dataframe(rows)
             import pandas as pd
-
-            chart = pd.DataFrame([{"Cohort / model": f"{row['Cohort']} · {row['Model']}", "Accuracy": row.get("accuracy", 0)} for row in rows])
-            st.bar_chart(chart.set_index("Cohort / model"), y_label="Participant-level accuracy")
-            csv_buffer = io.StringIO()
-            writer = csv.DictWriter(csv_buffer, fieldnames=list(rows[0]))
-            writer.writeheader(); writer.writerows(rows)
-            st.download_button("Download participant comparison CSV", csv_buffer.getvalue(), "participant_model_comparison.csv", "text/csv")
+            chart = pd.DataFrame([{"Model": row["Model"], "Validation accuracy": float(selected[name]["validation_metrics"].get("accuracy", 0))}
+                                  for name, row in zip(selected, rows)])
+            st.bar_chart(chart.set_index("Model"), y_label="Validation accuracy")
+            buffer = io.StringIO(); writer = csv.DictWriter(buffer, fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
+            st.download_button("Download tuned validation comparison", buffer.getvalue(), "tuned_validation_comparison.csv", "text/csv")
         else:
-            st.info("Participant-level evaluation results are not available yet.")
+            st.info("Validation tuning results are not available yet.")
+        old_models = historical.get("models", {}) if isinstance(historical, dict) else {}
+        if old_models:
+            st.markdown("#### Earlier frozen checkpoints · historical test results")
+            _dataframe([{ "Model": MODEL_LABELS.get(name, name), "Test accuracy": _percent(record.get("test", {}).get("accuracy")),
+                         "Sensitivity": _percent(record.get("test", {}).get("sensitivity")),
+                         "Specificity": _percent(record.get("test", {}).get("specificity")),
+                         "F1": _percent(record.get("test", {}).get("f1")),
+                         "ROC-AUC": f"{record['test']['roc_auc']:.3f}" if record.get("test", {}).get("roc_auc") is not None else "N/A"}
+                        for name, record in old_models.items()])
 
 
 def _build_research_report() -> str:
-    grouped = _read_json("reports/evaluation/best_imagegrouped_test_candidates_v1/results.json")
-    nyu = _read_json("reports/evaluation/four_model_subject_comparison_v3/summary.json")
-    taowu = _read_json("reports/evaluation/four_model_subject_comparison_taowu_external_v1/summary.json")
-    lines = ["# Parkinson's MRI model evaluation summary", "", DISCLAIMER, "",
-             "## Image-grouped Kaggle cohort", "",
-             "Exploratory image-level results from the existing 831-image dataset. No verified participant IDs are available and the test split has prior experiment exposure.", "",
-             "| Model | Accuracy | Precision | Sensitivity | Specificity | F1 | ROC-AUC |",
-             "|---|---:|---:|---:|---:|---:|---:|"]
-    for record in _comparison_rows(grouped, "metrics"):
-        lines.append(f"| {record['Model']} | {_percent(record.get('accuracy'))} | {_percent(record.get('precision'))} | {_percent(record.get('sensitivity'))} | {_percent(record.get('specificity'))} | {_percent(record.get('f1'))} | {record.get('roc_auc', 'N/A')} |")
-    lines.extend(["", "## Participant-held-out results", "", "| Cohort | Model | Accuracy | Precision | Sensitivity | Specificity | F1 | ROC-AUC |", "|---|---|---:|---:|---:|---:|---:|---:|"])
-    for cohort, source in (("NYU + NTUA", nyu), ("Taowu", taowu)):
-        for record in _comparison_rows(source, "test"):
-            lines.append(f"| {cohort} | {record['Model']} | {_percent(record.get('accuracy'))} | {_percent(record.get('precision'))} | {_percent(record.get('sensitivity'))} | {_percent(record.get('specificity'))} | {_percent(record.get('f1'))} | {record.get('roc_auc', 'N/A')} |")
-    lines.extend(["", "These cohort results are not directly comparable because data sources and evaluation units differ. The Taowu test set contains 20 participants; NYU/NTUA contains 19. None of these results establishes clinical validity."])
-    return "".join(lines) + ""
+    tuning = _read_json("reports/evaluation/validation_tuning_round3/validation_search.json")
+    historical = _read_json("reports/evaluation/four_model_subject_comparison_parkinsons_new_final/summary.json")
+    lines = ["# Parkinson MRI model evaluation", "", DISCLAIMER, "",
+             "## Active tuned checkpoints · validation only", "",
+             "Checkpoint selection used validation balanced accuracy, then validation ROC-AUC, then lower cross-entropy. The validation cohort has eight participants (four per class). The held-out test set was not reopened during the additional tuning rounds.", "",
+             "| Model | Setting | Validation accuracy | Sensitivity | Specificity | F1 | ROC-AUC |", "|---|---|---:|---:|---:|---:|---:|"]
+    for name, record in (tuning.get("selected_by_model", {}) if isinstance(tuning, dict) else {}).items():
+        m = record.get("validation_metrics", {})
+        lines.append(f"| {MODEL_LABELS.get(name, name)} | {record.get('trial', '')} | {_percent(m.get('accuracy'))} | {_percent(m.get('sensitivity'))} | {_percent(m.get('specificity'))} | {_percent(m.get('f1'))} | {m.get('roc_auc', 'N/A')} |")
+    lines.extend(["", "## Earlier frozen checkpoints · historical test results", "",
+                  "These results are from checkpoints trained before the additional tuning rounds. They do not describe the active tuned checkpoints.", "",
+                  "| Model | Test accuracy | Sensitivity | Specificity | F1 | ROC-AUC |", "|---|---:|---:|---:|---:|---:|"])
+    for name, record in (historical.get("models", {}) if isinstance(historical, dict) else {}).items():
+        m = record.get("test", {})
+        lines.append(f"| {MODEL_LABELS.get(name, name)} | {_percent(m.get('accuracy'))} | {_percent(m.get('sensitivity'))} | {_percent(m.get('specificity'))} | {_percent(m.get('f1'))} | {m.get('roc_auc', 'N/A')} |")
+    lines.extend(["", "Each validation or test participant changes the accuracy by 12.5 percentage points. These small-cohort results are exploratory, not independent clinical validation. A new untouched external cohort is needed to estimate generalization of the active tuned checkpoints."])
+    return "\n".join(lines) + "\n"
 
 
 def _render_research_report() -> None:

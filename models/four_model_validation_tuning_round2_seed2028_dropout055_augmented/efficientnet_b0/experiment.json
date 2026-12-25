@@ -1,0 +1,63 @@
+{
+  "model": "efficientnet_b0",
+  "config": {
+    "model": {
+      "name": "efficientnet_b0",
+      "num_classes": 2,
+      "dropout": 0.55,
+      "input_channels": 3,
+      "transfer_learning": {
+        "pretrained": true,
+        "weights": "IMAGENET1K_V1",
+        "freeze_backbone": false
+      }
+    },
+    "preprocessing": {
+      "image_size": [
+        128,
+        128
+      ],
+      "grayscale": false,
+      "normalize": "imagenet",
+      "input_normalization": "imagenet"
+    },
+    "inference": {
+      "threshold": 0.5,
+      "uncertainty_margin": 0.1
+    }
+  },
+  "selected_epoch": 10,
+  "selected_stage": "fine_tune",
+  "validation_metrics": {
+    "accuracy": 0.625,
+    "precision": 0.6666666666666666,
+    "recall": 0.5,
+    "sensitivity": 0.5,
+    "specificity": 0.75,
+    "f1": 0.5714285714285715,
+    "roc_auc": 0.75,
+    "average_precision": 0.7193452380952381,
+    "threshold": 0.5,
+    "true_negative": 3,
+    "false_positive": 1,
+    "false_negative": 2,
+    "true_positive": 2,
+    "confusion_matrix": [
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "balanced_accuracy": 0.625
+  },
+  "validation_loss": 0.6796000897884369,
+  "trainable_parameters": 1131954,
+  "duration_seconds": 36.23930489999839,
+  "checkpoint": null,
+  "checkpoint_sha256": "50768e6caea9e2dad80100548d43c8d1c651655521aac28068da43ef378bee67",
+  "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1"
+}
