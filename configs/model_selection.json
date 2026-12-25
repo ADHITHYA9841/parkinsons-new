@@ -273,5 +273,5 @@
   "dataset": "Tao Wu PD MRI processed cohort (40 participants; participant-level held-out evaluation)",
   "portable_manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
   "test_evaluation_note": "Not accessed during final tuning; prior test results belong to earlier checkpoints.",
-  "tuning_search": "reports/evaluation/final_tuning/final_validation_selection.json"
+  "tuning_search": "artifacts/model_evaluation/active_validation_selection.json"
 }

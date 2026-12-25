@@ -60,3 +60,6 @@ logs/*
 !/models/four_model_subject_comparison_parkinsons_new_final/**
 !/reports/evaluation/four_model_subject_comparison_parkinsons_new_final/
 !/reports/evaluation/four_model_subject_comparison_parkinsons_new_final/**
+
+# Historical and generated experiment reports remain local and are not published
+/reports/evaluation/

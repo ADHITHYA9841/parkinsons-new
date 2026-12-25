@@ -1,0 +1,450 @@
+[
+  {
+    "epoch": 1,
+    "stage": "full_model",
+    "train_loss": 0.7155821323394775,
+    "validation_loss": 0.6935063004493713,
+    "validation_metrics": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "f1": 0.8,
+      "roc_auc": 0.5000000000000001,
+      "average_precision": 0.710218253968254,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 0,
+      "true_positive": 6,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "balanced_accuracy": 0.5
+    }
+  },
+  {
+    "epoch": 2,
+    "stage": "full_model",
+    "train_loss": 0.684895133972168,
+    "validation_loss": 0.6953747073809305,
+    "validation_metrics": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "f1": 0.8,
+      "roc_auc": 0.2777777777777778,
+      "average_precision": 0.6438492063492063,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 0,
+      "true_positive": 6,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "balanced_accuracy": 0.5
+    }
+  },
+  {
+    "epoch": 3,
+    "stage": "full_model",
+    "train_loss": 0.6847198912075587,
+    "validation_loss": 0.6982823411623637,
+    "validation_metrics": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "f1": 0.8,
+      "roc_auc": 0.38888888888888895,
+      "average_precision": 0.6869047619047619,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 0,
+      "true_positive": 6,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "balanced_accuracy": 0.5
+    }
+  },
+  {
+    "epoch": 4,
+    "stage": "full_model",
+    "train_loss": 0.6777744463511876,
+    "validation_loss": 0.6975087920824686,
+    "validation_metrics": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "f1": 0.8,
+      "roc_auc": 0.38888888888888895,
+      "average_precision": 0.6869047619047619,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 0,
+      "true_positive": 6,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "balanced_accuracy": 0.5
+    }
+  },
+  {
+    "epoch": 5,
+    "stage": "full_model",
+    "train_loss": 0.7186673658234732,
+    "validation_loss": 0.7289284865061442,
+    "validation_metrics": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "f1": 0.8,
+      "roc_auc": 0.38888888888888895,
+      "average_precision": 0.6869047619047619,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 0,
+      "true_positive": 6,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "balanced_accuracy": 0.5
+    }
+  },
+  {
+    "epoch": 6,
+    "stage": "full_model",
+    "train_loss": 0.7008383240018572,
+    "validation_loss": 0.7270948886871338,
+    "validation_metrics": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "f1": 0.8,
+      "roc_auc": 0.38888888888888895,
+      "average_precision": 0.6869047619047619,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 0,
+      "true_positive": 6,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "balanced_accuracy": 0.5
+    }
+  },
+  {
+    "epoch": 7,
+    "stage": "full_model",
+    "train_loss": 0.6659545012882777,
+    "validation_loss": 0.7535856167475382,
+    "validation_metrics": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "f1": 0.8,
+      "roc_auc": 0.38888888888888895,
+      "average_precision": 0.6869047619047619,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 0,
+      "true_positive": 6,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "balanced_accuracy": 0.5
+    }
+  },
+  {
+    "epoch": 8,
+    "stage": "full_model",
+    "train_loss": 0.671955280644553,
+    "validation_loss": 0.7767919103304545,
+    "validation_metrics": {
+      "accuracy": 0.5555555555555556,
+      "precision": 0.625,
+      "recall": 0.8333333333333334,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 0.0,
+      "f1": 0.7142857142857143,
+      "roc_auc": 0.38888888888888895,
+      "average_precision": 0.6869047619047619,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 1,
+      "true_positive": 5,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "balanced_accuracy": 0.4166666666666667
+    }
+  },
+  {
+    "epoch": 9,
+    "stage": "full_model",
+    "train_loss": 0.6443542190960475,
+    "validation_loss": 0.7885749737421671,
+    "validation_metrics": {
+      "accuracy": 0.4444444444444444,
+      "precision": 0.5714285714285714,
+      "recall": 0.6666666666666666,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 0.0,
+      "f1": 0.6153846153846153,
+      "roc_auc": 0.33333333333333337,
+      "average_precision": 0.6521825396825396,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 2,
+      "true_positive": 4,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "balanced_accuracy": 0.3333333333333333
+    }
+  },
+  {
+    "epoch": 10,
+    "stage": "full_model",
+    "train_loss": 0.689984997681209,
+    "validation_loss": 0.8029273351033529,
+    "validation_metrics": {
+      "accuracy": 0.5555555555555556,
+      "precision": 0.625,
+      "recall": 0.8333333333333334,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 0.0,
+      "f1": 0.7142857142857143,
+      "roc_auc": 0.38888888888888895,
+      "average_precision": 0.6869047619047619,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 1,
+      "true_positive": 5,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "balanced_accuracy": 0.4166666666666667
+    }
+  },
+  {
+    "epoch": 11,
+    "stage": "full_model",
+    "train_loss": 0.6286263976778302,
+    "validation_loss": 0.7849089105923971,
+    "validation_metrics": {
+      "accuracy": 0.3333333333333333,
+      "precision": 0.5,
+      "recall": 0.5,
+      "sensitivity": 0.5,
+      "specificity": 0.0,
+      "f1": 0.5,
+      "roc_auc": 0.38888888888888895,
+      "average_precision": 0.6869047619047619,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 3,
+      "true_positive": 3,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "balanced_accuracy": 0.25
+    }
+  },
+  {
+    "epoch": 12,
+    "stage": "full_model",
+    "train_loss": 0.6460640975407191,
+    "validation_loss": 0.799911359945933,
+    "validation_metrics": {
+      "accuracy": 0.3333333333333333,
+      "precision": 0.5,
+      "recall": 0.5,
+      "sensitivity": 0.5,
+      "specificity": 0.0,
+      "f1": 0.5,
+      "roc_auc": 0.2777777777777778,
+      "average_precision": 0.6382936507936507,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 3,
+      "true_positive": 3,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "balanced_accuracy": 0.25
+    }
+  },
+  {
+    "epoch": 13,
+    "stage": "full_model",
+    "train_loss": 0.6817500591278076,
+    "validation_loss": 0.8652660449345907,
+    "validation_metrics": {
+      "accuracy": 0.5555555555555556,
+      "precision": 0.625,
+      "recall": 0.8333333333333334,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 0.0,
+      "f1": 0.7142857142857143,
+      "roc_auc": 0.2777777777777778,
+      "average_precision": 0.6382936507936507,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 1,
+      "true_positive": 5,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "balanced_accuracy": 0.4166666666666667
+    }
+  },
+  {
+    "epoch": 14,
+    "stage": "full_model",
+    "train_loss": 0.6578612804412842,
+    "validation_loss": 0.8812819123268127,
+    "validation_metrics": {
+      "accuracy": 0.5555555555555556,
+      "precision": 0.625,
+      "recall": 0.8333333333333334,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 0.0,
+      "f1": 0.7142857142857143,
+      "roc_auc": 0.33333333333333337,
+      "average_precision": 0.6521825396825396,
+      "threshold": 0.5,
+      "true_negative": 0,
+      "false_positive": 3,
+      "false_negative": 1,
+      "true_positive": 5,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "balanced_accuracy": 0.4166666666666667
+    }
+  }
+]

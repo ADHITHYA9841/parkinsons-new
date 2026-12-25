@@ -1,9 +1,0 @@
-source,subject,label,probability_parkinson,predicted_label
-taowu,sub-control032068,0,0.5245406031608582,1
-taowu,sub-control032073,0,0.4488433301448822,0
-taowu,sub-control032059,0,0.45488977432250977,0
-taowu,sub-control032067,0,0.38632532954216003,0
-taowu,sub-patient032080,1,0.5523281097412109,1
-taowu,sub-patient032091,1,0.6186378002166748,1
-taowu,sub-patient032082,1,0.5686716437339783,1
-taowu,sub-patient032081,1,0.4419405162334442,0

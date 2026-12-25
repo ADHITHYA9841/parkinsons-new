@@ -1,1 +1,0 @@
-Grad-CAM produced a flat map for this model and image; no reliable highlighted region is available.

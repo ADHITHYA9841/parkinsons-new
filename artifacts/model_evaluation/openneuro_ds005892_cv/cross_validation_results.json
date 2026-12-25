@@ -1,0 +1,2298 @@
+{
+  "dataset": "OpenNeuro ds005892 v1.0.0; T1-weighted anatomical MRI; binary Control vs PD-NC/PD-MCI",
+  "participants": 55,
+  "controls": 22,
+  "parkinson": 33,
+  "unit_of_split": "participant",
+  "outer_folds": 5,
+  "inner_validation": "stratified 20% of each outer-training fold",
+  "fixed_threshold": 0.5,
+  "seed": 2026,
+  "manifest_sha256": "8fb622a4e92ed8c48964e50caaa09505f6c851e9c8eb36b04e3a24c4ff543c55",
+  "test_scoring": "Each participant has exactly one out-of-fold prediction; no outer test fold is used for checkpoint selection.",
+  "folds": [
+    {
+      "fold": 1,
+      "train_subjects": 35,
+      "validation_subjects": 9,
+      "test_subjects": 11,
+      "train_labels": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "validation_labels": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "test_subjects_ids": [
+        "sub-MJF016",
+        "sub-MJF027",
+        "sub-MJF032",
+        "sub-MJF034",
+        "sub-MJF036",
+        "sub-MJF042",
+        "sub-MJF056",
+        "sub-MJF062",
+        "sub-MJF063",
+        "sub-MJF069",
+        "sub-MJF077"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_subjects": 35,
+      "validation_subjects": 9,
+      "test_subjects": 11,
+      "train_labels": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "validation_labels": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "test_subjects_ids": [
+        "sub-MJF002",
+        "sub-MJF010",
+        "sub-MJF014",
+        "sub-MJF019",
+        "sub-MJF031",
+        "sub-MJF035",
+        "sub-MJF038",
+        "sub-MJF050",
+        "sub-MJF057",
+        "sub-MJF068",
+        "sub-MJF080"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_subjects": 35,
+      "validation_subjects": 9,
+      "test_subjects": 11,
+      "train_labels": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "validation_labels": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "test_subjects_ids": [
+        "sub-MJF007",
+        "sub-MJF009",
+        "sub-MJF013",
+        "sub-MJF017",
+        "sub-MJF024",
+        "sub-MJF028",
+        "sub-MJF037",
+        "sub-MJF039",
+        "sub-MJF043",
+        "sub-MJF079",
+        "sub-MJF082"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_subjects": 35,
+      "validation_subjects": 9,
+      "test_subjects": 11,
+      "train_labels": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "validation_labels": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "test_subjects_ids": [
+        "sub-MJF003",
+        "sub-MJF011",
+        "sub-MJF012",
+        "sub-MJF015",
+        "sub-MJF029",
+        "sub-MJF041",
+        "sub-MJF044",
+        "sub-MJF045",
+        "sub-MJF052",
+        "sub-MJF054",
+        "sub-MJF072"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_subjects": 35,
+      "validation_subjects": 9,
+      "test_subjects": 11,
+      "train_labels": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "validation_labels": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "test_subjects_ids": [
+        "sub-MJF001",
+        "sub-MJF006",
+        "sub-MJF008",
+        "sub-MJF020",
+        "sub-MJF026",
+        "sub-MJF030",
+        "sub-MJF033",
+        "sub-MJF040",
+        "sub-MJF046",
+        "sub-MJF049",
+        "sub-MJF051"
+      ]
+    }
+  ],
+  "elapsed_seconds": 1987.1,
+  "models": {
+    "custom_cnn": {
+      "metrics": {
+        "accuracy": 0.6363636363636364,
+        "precision": 0.6857142857142857,
+        "recall": 0.7272727272727273,
+        "sensitivity": 0.7272727272727273,
+        "specificity": 0.5,
+        "f1": 0.7058823529411764,
+        "roc_auc": 0.662534435261708,
+        "average_precision": 0.7846866477890171,
+        "threshold": 0.5,
+        "true_negative": 11,
+        "false_positive": 11,
+        "false_negative": 9,
+        "true_positive": 24,
+        "confusion_matrix": [
+          [
+            11,
+            11
+          ],
+          [
+            9,
+            24
+          ]
+        ],
+        "balanced_accuracy": 0.6136363636363636,
+        "cross_entropy": 0.6572246069422157,
+        "accuracy_bootstrap_95_ci": [
+          0.509090909090909,
+          0.7636363636363637
+        ],
+        "roc_auc_bootstrap_95_ci": [
+          0.5092809527794048,
+          0.8002954767617522
+        ],
+        "accuracy_by_outer_fold": {
+          "1": 0.8181818181818182,
+          "2": 0.8181818181818182,
+          "3": 0.5454545454545454,
+          "4": 0.45454545454545453,
+          "5": 0.5454545454545454
+        }
+      },
+      "predictions": [
+        {
+          "fold": 5,
+          "subject": "sub-MJF001",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5142314434051514,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF002",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.38375985622406006,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF003",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5447834134101868,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF006",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5141535997390747,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF007",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4267624616622925,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF008",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5142093300819397,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF009",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5639944672584534,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF010",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.46457523107528687,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF011",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5028290748596191,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF012",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5239879488945007,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF013",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.48974481225013733,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF014",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5134920477867126,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF015",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5152113437652588,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF016",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6071069240570068,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF017",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.37856587767601013,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF019",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.7659420371055603,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF020",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5142967104911804,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF024",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.6339912414550781,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF026",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5143370032310486,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF027",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5440325736999512,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF028",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5710668563842773,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF029",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.43465229868888855,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF030",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5143111944198608,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF031",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.592321515083313,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF032",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.46239691972732544,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF033",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5141763687133789,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF034",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5049407482147217,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF035",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5534479022026062,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF036",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4827635586261749,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF037",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.41126102209091187,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF038",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4714297950267792,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF039",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.6517765522003174,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF040",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5140847563743591,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF041",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4813065528869629,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF042",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.48819875717163086,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF043",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.7452683448791504,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF044",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5076701641082764,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF045",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5076075792312622,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF046",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5140690207481384,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF049",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5141870379447937,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF050",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6500447392463684,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF051",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5141153335571289,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF052",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5790072083473206,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF054",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4596703350543976,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF056",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.6221739053726196,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF057",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4861716628074646,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF062",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5117112994194031,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF063",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4708893895149231,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF068",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.36034393310546875,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF069",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4952848553657532,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF072",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5934271812438965,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF077",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4842725694179535,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF079",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5441440343856812,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF080",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.45757973194122314,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF082",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4290536642074585,
+          "predicted_label": 0
+        }
+      ]
+    },
+    "hybrid_cnn_transformer": {
+      "metrics": {
+        "accuracy": 0.5272727272727272,
+        "precision": 0.6666666666666666,
+        "recall": 0.42424242424242425,
+        "sensitivity": 0.42424242424242425,
+        "specificity": 0.6818181818181818,
+        "f1": 0.5185185185185185,
+        "roc_auc": 0.6528925619834711,
+        "average_precision": 0.6923676616794272,
+        "threshold": 0.5,
+        "true_negative": 15,
+        "false_positive": 7,
+        "false_negative": 19,
+        "true_positive": 14,
+        "confusion_matrix": [
+          [
+            15,
+            7
+          ],
+          [
+            19,
+            14
+          ]
+        ],
+        "balanced_accuracy": 0.553030303030303,
+        "cross_entropy": 0.6781686818967531,
+        "accuracy_bootstrap_95_ci": [
+          0.4,
+          0.6545454545454545
+        ],
+        "roc_auc_bootstrap_95_ci": [
+          0.4875927103199831,
+          0.8013348432055749
+        ],
+        "accuracy_by_outer_fold": {
+          "1": 0.5454545454545454,
+          "2": 0.36363636363636365,
+          "3": 0.6363636363636364,
+          "4": 0.36363636363636365,
+          "5": 0.7272727272727273
+        }
+      },
+      "predictions": [
+        {
+          "fold": 5,
+          "subject": "sub-MJF001",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4898073971271515,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF002",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4708614647388458,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF003",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.556398332118988,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF006",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.416922926902771,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF007",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4925368130207062,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF008",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.43273788690567017,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF009",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5434876680374146,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF010",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4742228090763092,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF011",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4990501403808594,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF012",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5925883054733276,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF013",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4937487840652466,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF014",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.47250643372535706,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF015",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5433867573738098,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF016",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5415362119674683,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF017",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.44700565934181213,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF019",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.48051199316978455,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF020",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.54819655418396,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF024",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5869460701942444,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF026",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5226792097091675,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF027",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5240116119384766,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF028",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5548933744430542,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF029",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.3257174789905548,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF030",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5269599556922913,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF031",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4783303439617157,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF032",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4928276538848877,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF033",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.477774053812027,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF034",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.49839815497398376,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF035",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.47279295325279236,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF036",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.49512600898742676,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF037",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4534752368927002,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF038",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.47115856409072876,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF039",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5488252639770508,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF040",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.3812023401260376,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF041",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5144718289375305,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF042",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4904424846172333,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF043",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.63142991065979,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF044",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5492918491363525,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF045",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.44405049085617065,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF046",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.3799131214618683,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF049",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4810839593410492,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF050",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.47433236241340637,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF051",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4190554618835449,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF052",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6753062009811401,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF054",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4191780090332031,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF056",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5382198095321655,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF057",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4745248854160309,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF062",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5167405605316162,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF063",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.48298975825309753,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF068",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4731859564781189,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF069",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5022790431976318,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF072",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.7098889946937561,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF077",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5104986429214478,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF079",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4935739040374756,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF080",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4742378294467926,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF082",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.45574790239334106,
+          "predicted_label": 0
+        }
+      ]
+    },
+    "resnet18": {
+      "metrics": {
+        "accuracy": 0.6363636363636364,
+        "precision": 0.7096774193548387,
+        "recall": 0.6666666666666666,
+        "sensitivity": 0.6666666666666666,
+        "specificity": 0.5909090909090909,
+        "f1": 0.6875,
+        "roc_auc": 0.6707988980716253,
+        "average_precision": 0.7285980175877976,
+        "threshold": 0.5,
+        "true_negative": 13,
+        "false_positive": 9,
+        "false_negative": 11,
+        "true_positive": 22,
+        "confusion_matrix": [
+          [
+            13,
+            9
+          ],
+          [
+            11,
+            22
+          ]
+        ],
+        "balanced_accuracy": 0.6287878787878788,
+        "cross_entropy": 0.649205123885868,
+        "accuracy_bootstrap_95_ci": [
+          0.509090909090909,
+          0.7636363636363637
+        ],
+        "roc_auc_bootstrap_95_ci": [
+          0.5139998148019539,
+          0.8153181073635619
+        ],
+        "accuracy_by_outer_fold": {
+          "1": 0.6363636363636364,
+          "2": 0.7272727272727273,
+          "3": 0.7272727272727273,
+          "4": 0.45454545454545453,
+          "5": 0.6363636363636364
+        }
+      },
+      "predictions": [
+        {
+          "fold": 5,
+          "subject": "sub-MJF001",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.46630859375,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF002",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.8153133988380432,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF003",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.6724535822868347,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF006",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5010409355163574,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF007",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5560747385025024,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF008",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.41584131121635437,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF009",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4753243327140808,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF010",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.42910417914390564,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF011",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5868046283721924,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF012",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.47469037771224976,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF013",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.592132031917572,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF014",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4659780263900757,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF015",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4207960367202759,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF016",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6966382265090942,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF017",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5055996179580688,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF019",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.7740399837493896,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF020",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4325547516345978,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF024",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5269542336463928,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF026",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5832405090332031,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF027",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4897952973842621,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF028",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5907807350158691,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF029",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.560745894908905,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF030",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.536853015422821,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF031",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.642434298992157,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF032",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.42930668592453003,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF033",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.579173743724823,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF034",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.17805923521518707,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF035",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.7518375515937805,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF036",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6407434344291687,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF037",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5320943593978882,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF038",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.7302878499031067,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF039",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4300415813922882,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF040",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.36444491147994995,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF041",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5177435874938965,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF042",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.04426674172282219,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF043",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5134971737861633,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF044",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.43974414467811584,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF045",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.7785285115242004,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF046",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.49061495065689087,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF049",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5038774013519287,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF050",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.8733580112457275,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF051",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5213401913642883,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF052",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6203010678291321,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF054",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6346040964126587,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF056",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.6116852164268494,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF057",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.41939449310302734,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF062",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.3710956871509552,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF063",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.25456348061561584,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF068",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.493021160364151,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF069",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4254094064235687,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF072",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.6011409163475037,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF077",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.3333229124546051,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF079",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5327434539794922,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF080",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.43827489018440247,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF082",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4273056983947754,
+          "predicted_label": 0
+        }
+      ]
+    },
+    "efficientnet_b0": {
+      "metrics": {
+        "accuracy": 0.6545454545454545,
+        "precision": 0.675,
+        "recall": 0.8181818181818182,
+        "sensitivity": 0.8181818181818182,
+        "specificity": 0.4090909090909091,
+        "f1": 0.7397260273972603,
+        "roc_auc": 0.6528925619834711,
+        "average_precision": 0.7196127009215002,
+        "threshold": 0.5,
+        "true_negative": 9,
+        "false_positive": 13,
+        "false_negative": 6,
+        "true_positive": 27,
+        "confusion_matrix": [
+          [
+            9,
+            13
+          ],
+          [
+            6,
+            27
+          ]
+        ],
+        "balanced_accuracy": 0.6136363636363636,
+        "cross_entropy": 0.6634964920731214,
+        "accuracy_bootstrap_95_ci": [
+          0.5272727272727272,
+          0.7818181818181819
+        ],
+        "roc_auc_bootstrap_95_ci": [
+          0.4891548724753059,
+          0.8048048048048048
+        ],
+        "accuracy_by_outer_fold": {
+          "1": 0.7272727272727273,
+          "2": 0.8181818181818182,
+          "3": 0.6363636363636364,
+          "4": 0.45454545454545453,
+          "5": 0.6363636363636364
+        }
+      },
+      "predictions": [
+        {
+          "fold": 5,
+          "subject": "sub-MJF001",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5075968503952026,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF002",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5968900918960571,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF003",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.6014196872711182,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF006",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5188179016113281,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF007",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5091811418533325,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF008",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4989108145236969,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF009",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5648789405822754,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF010",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5114105939865112,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF011",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5831195712089539,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF012",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.48160257935523987,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF013",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.6351462006568909,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF014",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5339522957801819,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF015",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5432104468345642,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF016",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.567127525806427,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF017",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.44486621022224426,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF019",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5962098240852356,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF020",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5495510697364807,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF024",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5121110081672668,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF026",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4660279452800751,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF027",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5476692318916321,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF028",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4412365257740021,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF029",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5534031987190247,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF030",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5639289617538452,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF031",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5186680555343628,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF032",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5234646201133728,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF033",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.585550844669342,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF034",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.4875144958496094,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF035",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5681744813919067,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF036",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6426270008087158,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF037",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.44220325350761414,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF038",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.53757244348526,
+          "predicted_label": 1
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF039",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.4343404471874237,
+          "predicted_label": 0
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF040",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4704413115978241,
+          "predicted_label": 0
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF041",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5725115537643433,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF042",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4332022964954376,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF043",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5314257144927979,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF044",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5415277481079102,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF045",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.6072052717208862,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF046",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5031067132949829,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF049",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5403690338134766,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF050",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.6206293702125549,
+          "predicted_label": 1
+        },
+        {
+          "fold": 5,
+          "subject": "sub-MJF051",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5865662097930908,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF052",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5617383122444153,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF054",
+          "group": "PD-MCI",
+          "label": 1,
+          "probability_parkinson": 0.5318819880485535,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF056",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.5355424284934998,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF057",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.47716161608695984,
+          "predicted_label": 0
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF062",
+          "group": "PD-NC",
+          "label": 1,
+          "probability_parkinson": 0.549034595489502,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF063",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5045561194419861,
+          "predicted_label": 1
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF068",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5022834539413452,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF069",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.5069779753684998,
+          "predicted_label": 1
+        },
+        {
+          "fold": 4,
+          "subject": "sub-MJF072",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.534260630607605,
+          "predicted_label": 1
+        },
+        {
+          "fold": 1,
+          "subject": "sub-MJF077",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.49806278944015503,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF079",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4162236750125885,
+          "predicted_label": 0
+        },
+        {
+          "fold": 2,
+          "subject": "sub-MJF080",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4960157573223114,
+          "predicted_label": 0
+        },
+        {
+          "fold": 3,
+          "subject": "sub-MJF082",
+          "group": "Control",
+          "label": 0,
+          "probability_parkinson": 0.4580760896205902,
+          "predicted_label": 0
+        }
+      ]
+    }
+  },
+  "training_histories": "training_histories/; per-fold epoch loss and inner-validation metrics"
+}

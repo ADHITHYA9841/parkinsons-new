@@ -441,7 +441,7 @@ def _render_scan_workbench(config: dict[str, Any]) -> None:
                             for name, message in workflow["explanation_errors"].items()])
             if st.button("Build prediction report", type="primary", key="build_report_from_explainability"):
                 from src.reports.prediction_pdf import prediction_report_pdf
-                summary = _read_json("reports/evaluation/four_model_subject_comparison_v3/summary.json") or {}
+                summary = _read_json("artifacts/model_evaluation/historical_tao_wu_test_summary.json") or {}
                 metrics = {name: record.get("test", {}) for name, record in summary.get("models", {}).items()}
                 best = max(metrics, key=lambda name: metrics[name].get("accuracy", -1)) if metrics else None
                 try:
@@ -506,12 +506,12 @@ def _comparison_rows(source: dict[str, Any] | list[Any] | None, metric_key: str)
 def _render_model_comparison() -> None:
     _page_header("Performance dashboard", "Model comparison",
                  "Validation results for the active tuned checkpoints, with earlier test results shown separately.")
-    tabs = st.tabs(["Kaggle image-grouped evaluation", "Participant-held-out evaluation"])
+    tabs = st.tabs(["Kaggle image-grouped evaluation", "Participant-held-out evaluation", "OpenNeuro ds005892 CV"])
     with tabs[0]:
         st.info("The image-grouped Kaggle experiment is not part of this final participant-level tuning run.")
     with tabs[1]:
-        tuning = _read_json("reports/evaluation/final_tuning/final_validation_selection.json")
-        historical = _read_json("reports/evaluation/four_model_subject_comparison_parkinsons_new_final/summary.json")
+        tuning = _read_json("artifacts/model_evaluation/active_validation_selection.json")
+        historical = _read_json("artifacts/model_evaluation/historical_tao_wu_test_summary.json")
         st.warning("Active checkpoints were selected using eight validation participants. The test set was not rerun after tuning. Historical test metrics below belong to the earlier checkpoints and do not describe the active models.")
         selected = tuning.get("selected_by_model", {}) if isinstance(tuning, dict) else {}
         rows = []
@@ -543,10 +543,36 @@ def _render_model_comparison() -> None:
                          "ROC-AUC": f"{record['test']['roc_auc']:.3f}" if record.get("test", {}).get("roc_auc") is not None else "N/A"}
                         for name, record in old_models.items()])
 
+    with tabs[2]:
+        cv = _read_json("artifacts/model_evaluation/openneuro_ds005892_cv/cross_validation_results.json")
+        if not isinstance(cv, dict) or not cv.get("models"):
+            st.info("OpenNeuro participant-level cross-validation results are not available yet.")
+        else:
+            st.warning("Exploratory five-fold participant-level cross-validation on 55 single-site participants. These results do not meet the 90–97% target and are not clinical validation.")
+            st.caption("T1-weighted scans; Control versus PD-NC/PD-MCI. Each participant has one out-of-fold prediction; checkpoint selection used an inner validation split.")
+            cv_rows = []
+            for name, record in cv["models"].items():
+                metrics = record.get("metrics", {})
+                ci = metrics.get("accuracy_bootstrap_95_ci", [None, None])
+                accuracy_text = _percent(metrics.get("accuracy"))
+                if ci and ci[0] is not None:
+                    accuracy_text += f" ({_percent(ci[0])}–{_percent(ci[1])})"
+                cv_rows.append({"Model": MODEL_LABELS.get(name, name), "Accuracy (95% CI)": accuracy_text,
+                                "Precision": _percent(metrics.get("precision")), "Sensitivity": _percent(metrics.get("sensitivity")),
+                                "Specificity": _percent(metrics.get("specificity")), "F1": _percent(metrics.get("f1")),
+                                "ROC-AUC": f"{metrics['roc_auc']:.3f}" if metrics.get("roc_auc") is not None else "N/A"})
+            _dataframe(cv_rows)
+            import pandas as pd
+            chart = pd.DataFrame([{"Model": MODEL_LABELS.get(name, name), "Out-of-fold accuracy": record["metrics"].get("accuracy", 0)}
+                                  for name, record in cv["models"].items()])
+            st.bar_chart(chart.set_index("Model"), y_label="Out-of-fold accuracy")
+            buffer = io.StringIO(); writer = csv.DictWriter(buffer, fieldnames=list(cv_rows[0])); writer.writeheader(); writer.writerows(cv_rows)
+            st.download_button("Download OpenNeuro CV comparison", buffer.getvalue(), "openneuro_ds005892_cv_comparison.csv", "text/csv")
+
 
 def _build_research_report() -> str:
-    tuning = _read_json("reports/evaluation/final_tuning/final_validation_selection.json")
-    historical = _read_json("reports/evaluation/four_model_subject_comparison_parkinsons_new_final/summary.json")
+    tuning = _read_json("artifacts/model_evaluation/active_validation_selection.json")
+    historical = _read_json("artifacts/model_evaluation/historical_tao_wu_test_summary.json")
     lines = ["# Parkinson MRI model evaluation", "", DISCLAIMER, "",
              "## Active tuned checkpoints · validation only", "",
              "Checkpoint selection used validation balanced accuracy, then validation ROC-AUC, then lower cross-entropy. The validation cohort has eight participants (four per class). The held-out test set was not reopened during the additional tuning rounds.", "",
@@ -554,13 +580,20 @@ def _build_research_report() -> str:
     for name, record in (tuning.get("selected_by_model", {}) if isinstance(tuning, dict) else {}).items():
         m = record.get("validation_metrics", {})
         lines.append(f"| {MODEL_LABELS.get(name, name)} | {record.get('trial', '')} | {_percent(m.get('accuracy'))} | {_percent(m.get('sensitivity'))} | {_percent(m.get('specificity'))} | {_percent(m.get('f1'))} | {m.get('roc_auc', 'N/A')} |")
+    external = _read_json("artifacts/model_evaluation/openneuro_ds005892_cv/cross_validation_results.json")
+    lines.extend(["", "## OpenNeuro ds005892 · five-fold participant-level cross-validation", "",
+                  "This independent, single-site T1 cohort includes 55 participants. Each participant has one out-of-fold prediction; checkpoint selection used only an inner validation split. These exploratory results did not reach the requested 90–97% range.", "",
+                  "| Model | Accuracy | Precision | Sensitivity | Specificity | F1 | ROC-AUC |", "|---|---:|---:|---:|---:|---:|---:|"])
+    for name, record in (external.get("models", {}) if isinstance(external, dict) else {}).items():
+        m = record.get("metrics", {})
+        lines.append(f"| {MODEL_LABELS.get(name, name)} | {_percent(m.get('accuracy'))} | {_percent(m.get('precision'))} | {_percent(m.get('sensitivity'))} | {_percent(m.get('specificity'))} | {_percent(m.get('f1'))} | {m.get('roc_auc', 'N/A')} |")
     lines.extend(["", "## Earlier frozen checkpoints · historical test results", "",
                   "These results are from checkpoints trained before the additional tuning rounds. They do not describe the active tuned checkpoints.", "",
                   "| Model | Test accuracy | Sensitivity | Specificity | F1 | ROC-AUC |", "|---|---:|---:|---:|---:|---:|"])
     for name, record in (historical.get("models", {}) if isinstance(historical, dict) else {}).items():
         m = record.get("test", {})
         lines.append(f"| {MODEL_LABELS.get(name, name)} | {_percent(m.get('accuracy'))} | {_percent(m.get('sensitivity'))} | {_percent(m.get('specificity'))} | {_percent(m.get('f1'))} | {m.get('roc_auc', 'N/A')} |")
-    lines.extend(["", "Each validation or test participant changes the accuracy by 12.5 percentage points. These small-cohort results are exploratory, not independent clinical validation. A new untouched external cohort is needed to estimate generalization of the active tuned checkpoints."])
+    lines.extend(["", "In the original Tao Wu split, one participant changes accuracy by 12.5 percentage points. In the 55-person OpenNeuro out-of-fold analysis, one participant changes it by about 1.8 points. Both studies are small and single-site; independent multisite validation is still needed. These results are exploratory and are not clinical validation."])
     return "\n".join(lines) + "\n"
 
 
