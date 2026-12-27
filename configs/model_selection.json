@@ -1,16 +1,23 @@
 {
   "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
-  "selection_metric": "Validation balanced accuracy, then ROC-AUC, then lower cross-entropy; fixed threshold 0.50.",
+  "selection_metric": "Validation balanced accuracy, ROC-AUC, then cross-entropy; threshold 0.50.",
   "decision_threshold": 0.5,
+  "dataset": "Tao Wu processed MRI cohort",
+  "split": {
+    "train": 24,
+    "validation": 8,
+    "test": 8
+  },
+  "test_evaluation_note": "Exploratory held-out participant results. The test cohort has prior project exposure.",
   "models": {
     "custom_cnn": {
       "model": "custom_cnn",
       "config": {
         "model": {
           "name": "custom_cnn",
-          "input_channels": 1,
           "num_classes": 2,
-          "dropout": 0.35,
+          "dropout": 0.2,
+          "input_channels": 1,
           "architecture": {
             "conv_channels": [
               32,
@@ -18,40 +25,7 @@
               128
             ],
             "dense_units": 128,
-            "pooling": "flatten"
-          },
-          "proposed_architecture": {
-            "conv_channels": [
-              32,
-              64,
-              128,
-              192
-            ],
-            "dense_units": 160,
-            "pooling": "adaptive",
-            "se_reduction": 8
-          },
-          "transformer": {
-            "patch_size": 16,
-            "embed_dim": 128,
-            "depth": 4,
-            "num_heads": 4,
-            "mlp_ratio": 2.0
-          },
-          "hybrid": {
-            "conv_channels": [
-              32,
-              64,
-              128
-            ],
-            "embed_dim": 128,
-            "depth": 3,
-            "num_heads": 4,
-            "mlp_ratio": 2.0
-          },
-          "transfer_learning": {
-            "pretrained": true,
-            "freeze_backbone": true
+            "pooling": "adaptive"
           }
         },
         "preprocessing": {
@@ -60,50 +34,56 @@
             128
           ],
           "grayscale": true,
-          "background_crop": {
-            "enabled": true,
-            "threshold": 8,
-            "padding": 6
-          },
-          "denoise": {
-            "enabled": true,
-            "method": "median",
-            "size": 3
-          },
-          "contrast": {
-            "enabled": true,
-            "method": "autocontrast",
-            "cutoff": 1
-          },
-          "gamma_correction": {
-            "enabled": false,
-            "gamma": 1.0
-          },
-          "sharpen": {
-            "enabled": true,
-            "radius": 1.0,
-            "percent": 120,
-            "threshold": 3
-          },
           "normalize": "minmax",
-          "channel_order": "chw"
+          "input_normalization": "symmetric"
         },
         "inference": {
           "threshold": 0.5,
           "uncertainty_margin": 0.1
         }
       },
-      "selected_epoch": 23,
-      "selected_stage": "final_refit_train_plus_validation",
+      "selected_epoch": 2,
+      "selected_stage": "local_deeper_tuning",
       "validation_metrics": {
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "recall": 0.5,
+        "sensitivity": 0.5,
+        "specificity": 1.0,
+        "f1": 0.6666666666666666,
+        "roc_auc": 0.5,
+        "average_precision": 0.6904761904761905,
+        "threshold": 0.5,
+        "true_negative": 4,
+        "false_positive": 0,
+        "false_negative": 2,
+        "true_positive": 2,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "balanced_accuracy": 0.75
+      },
+      "validation_loss": 0.7349213063716888,
+      "checkpoint": "models/local_tuning_deeper_20261227_210301/custom_cnn/selected.pt",
+      "checkpoint_sha256": "082ef44fe578efb419bbbc4b54b645d4515a161396080b2c19a0a181668f2503",
+      "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
+      "selection_round": "local_tuning_deeper_20261227_210301",
+      "test_metrics": {
         "accuracy": 0.625,
         "precision": 0.6666666666666666,
         "recall": 0.5,
         "sensitivity": 0.5,
         "specificity": 0.75,
         "f1": 0.5714285714285715,
-        "roc_auc": 0.5,
-        "average_precision": 0.6904761904761905,
+        "roc_auc": 0.625,
+        "average_precision": 0.7172619047619047,
         "threshold": 0.5,
         "true_negative": 3,
         "false_positive": 1,
@@ -119,69 +99,9 @@
             2
           ]
         ],
-        "balanced_accuracy": 0.625
-      },
-      "validation_loss": 0.7288838028907776,
-      "trainable_parameters": 303650,
-      "duration_seconds": 299.54370460000064,
-      "checkpoint": "models/custom_cnn_taowu_final_refit_seed2031/custom_cnn/selected.pt",
-      "checkpoint_sha256": "770b62a888d7e9dec05e3298b613f4ebb511f836363f1e19c4da5d10831e9628",
-      "manifest_sha256": null,
-      "selection_round": "custom_cnn_taowu_final_refit_seed2031",
-      "dataset": "Tao Wu PD MRI processed cohort",
-      "evaluation_protocol": "Participant-level 24 train / 8 validation / 8 held-out test split. Hyperparameters and epoch count selected on validation; final refit uses 32 train+validation participants; test evaluated once after training.",
-      "test_metrics": {
-        "accuracy": 0.5,
-        "precision": 0.5,
-        "recall": 1.0,
-        "sensitivity": 1.0,
-        "specificity": 0.0,
-        "f1": 0.6666666666666666,
-        "roc_auc": 1.0,
-        "average_precision": 0.975,
-        "threshold": 0.5,
-        "true_negative": 0,
-        "false_positive": 4,
-        "false_negative": 0,
-        "true_positive": 4,
-        "confusion_matrix": [
-          [
-            0,
-            4
-          ],
-          [
-            0,
-            4
-          ]
-        ],
-        "balanced_accuracy": 0.5
-      },
-      "test_metrics_threshold_0_37": {
-        "accuracy": 0.5,
-        "precision": 0.5,
-        "recall": 1.0,
-        "sensitivity": 1.0,
-        "specificity": 0.0,
-        "f1": 0.6666666666666666,
-        "roc_auc": 1.0,
-        "average_precision": 0.975,
-        "threshold": 0.37,
-        "true_negative": 0,
-        "false_positive": 4,
-        "false_negative": 0,
-        "true_positive": 4,
-        "confusion_matrix": [
-          [
-            0,
-            4
-          ],
-          [
-            0,
-            4
-          ]
-        ]
-      },
-      "test_loss": 0.7014946043491364
+        "balanced_accuracy": 0.625,
+        "cross_entropy": 0.6808373928070068
+      }
     },
     "hybrid_cnn_transformer": {
       "model": "hybrid_cnn_transformer",
@@ -217,41 +137,66 @@
           "uncertainty_margin": 0.1
         }
       },
-      "selected_epoch": 10,
-      "selected_stage": "full_model",
+      "selected_epoch": 0,
+      "selected_stage": "local_deeper_tuning",
       "validation_metrics": {
-        "accuracy": 0.75,
-        "precision": 0.75,
-        "recall": 0.75,
-        "sensitivity": 0.75,
+        "accuracy": 0.875,
+        "precision": 0.8,
+        "recall": 1.0,
+        "sensitivity": 1.0,
         "specificity": 0.75,
-        "f1": 0.75,
-        "roc_auc": 0.625,
-        "average_precision": 0.6568452380952381,
+        "f1": 0.888888888888889,
+        "roc_auc": 0.75,
+        "average_precision": 0.7041666666666666,
         "threshold": 0.5,
         "true_negative": 3,
         "false_positive": 1,
-        "false_negative": 1,
-        "true_positive": 3,
+        "false_negative": 0,
+        "true_positive": 4,
         "confusion_matrix": [
           [
             3,
             1
           ],
           [
-            1,
-            3
+            0,
+            4
           ]
         ],
-        "balanced_accuracy": 0.75
+        "balanced_accuracy": 0.875
       },
-      "validation_loss": 0.6911962032318115,
-      "trainable_parameters": 119538,
-      "duration_seconds": 121.28784589999941,
-      "checkpoint": "models/four_model_validation_tuning_round3_seed2029_dropout040_moderate_aug/hybrid_cnn_transformer/selected.pt",
-      "checkpoint_sha256": "352845030f767551458356a0b3e1d1b396109f228102c6163617365c304b6711",
-      "manifest_sha256": null,
-      "selection_round": "seed2029_dropout040_moderate_aug"
+      "validation_loss": 0.691938728094101,
+      "checkpoint": "models/local_tuning_deeper_20261227_210301/hybrid_cnn_transformer/selected.pt",
+      "checkpoint_sha256": "83d99be338a41fd48ba7f885a9652b7f87e8560d46f136df65475a304b383902",
+      "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
+      "selection_round": "local_tuning_deeper_20261227_210301",
+      "test_metrics": {
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666,
+        "roc_auc": 0.4375,
+        "average_precision": 0.5422619047619048,
+        "threshold": 0.5,
+        "true_negative": 0,
+        "false_positive": 4,
+        "false_negative": 0,
+        "true_positive": 4,
+        "confusion_matrix": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.5,
+        "cross_entropy": 0.6950958967208862
+      }
     },
     "resnet18": {
       "model": "resnet18",
@@ -281,8 +226,8 @@
           "uncertainty_margin": 0.1
         }
       },
-      "selected_epoch": 1,
-      "selected_stage": "fine_tune",
+      "selected_epoch": 5,
+      "selected_stage": "local_deeper_tuning",
       "validation_metrics": {
         "accuracy": 0.75,
         "precision": 0.6666666666666666,
@@ -290,8 +235,8 @@
         "sensitivity": 1.0,
         "specificity": 0.5,
         "f1": 0.8,
-        "roc_auc": 0.8125,
-        "average_precision": 0.7666666666666666,
+        "roc_auc": 0.9375,
+        "average_precision": 0.94375,
         "threshold": 0.5,
         "true_negative": 2,
         "false_positive": 2,
@@ -309,13 +254,38 @@
         ],
         "balanced_accuracy": 0.75
       },
-      "validation_loss": 0.6490934193134308,
-      "trainable_parameters": 8394754,
-      "duration_seconds": 36.39077660000021,
-      "checkpoint": "models/four_model_subject_comparison_parkinsons_new_final/resnet18/selected.pt",
-      "checkpoint_sha256": "a4ea1a5032764e51dfbe6ecb31ddf9f91355235658e5ea0dbea6a3373bf63361",
-      "manifest_sha256": null,
-      "selection_round": "current_active_recomputed_in_eval_mode"
+      "validation_loss": 0.6369165778160095,
+      "checkpoint": "models/local_tuning_deeper_20261227_210301/resnet18/selected.pt",
+      "checkpoint_sha256": "b5f5db0f555314ae9f8997ceca939f16a0378aac73e2aad59efc761c570ea8ac",
+      "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
+      "selection_round": "local_tuning_deeper_20261227_210301",
+      "test_metrics": {
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.8,
+        "roc_auc": 0.875,
+        "average_precision": 0.9151785714285714,
+        "threshold": 0.5,
+        "true_negative": 2,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_positive": 4,
+        "confusion_matrix": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.75,
+        "cross_entropy": 0.6277657151222229
+      }
     },
     "efficientnet_b0": {
       "model": "efficientnet_b0",
@@ -345,45 +315,66 @@
           "uncertainty_margin": 0.1
         }
       },
-      "selected_epoch": 3,
-      "selected_stage": "head",
+      "selected_epoch": 14,
+      "selected_stage": "local_deeper_tuning",
       "validation_metrics": {
-        "accuracy": 0.625,
+        "accuracy": 0.75,
         "precision": 0.6666666666666666,
-        "recall": 0.5,
-        "sensitivity": 0.5,
-        "specificity": 0.75,
-        "f1": 0.5714285714285715,
-        "roc_auc": 0.625,
-        "average_precision": 0.6672619047619048,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.8,
+        "roc_auc": 0.8125,
+        "average_precision": 0.8235119047619047,
         "threshold": 0.5,
-        "true_negative": 3,
-        "false_positive": 1,
-        "false_negative": 2,
-        "true_positive": 2,
+        "true_negative": 2,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_positive": 4,
         "confusion_matrix": [
-          [
-            3,
-            1
-          ],
           [
             2,
             2
+          ],
+          [
+            0,
+            4
           ]
         ],
-        "balanced_accuracy": 0.625
+        "balanced_accuracy": 0.75
       },
-      "validation_loss": 0.6819284558296204,
-      "trainable_parameters": 1131954,
-      "duration_seconds": 19.117626199999904,
-      "checkpoint": "models/four_model_validation_tuning_corrected_seed2031_lowdrop_noaug/efficientnet_b0/selected.pt",
-      "checkpoint_sha256": "91d8f0d5d41d78cfdd12afee33b2618421f9edbf4c486564a57671fa5a81cc8d",
-      "manifest_sha256": null,
-      "selection_round": "seed2031_lowdrop_noaug_corrected"
+      "validation_loss": 0.6428384780883789,
+      "checkpoint": "models/local_tuning_deeper_20261227_210301/efficientnet_b0/selected.pt",
+      "checkpoint_sha256": "2cb45197be6818967404f7e3d254d0a7c2d71a789aa98043db9b9f00fa449026",
+      "manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
+      "selection_round": "local_tuning_deeper_20261227_210301",
+      "test_metrics": {
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.8,
+        "roc_auc": 0.875,
+        "average_precision": 0.9151785714285714,
+        "threshold": 0.5,
+        "true_negative": 2,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_positive": 4,
+        "confusion_matrix": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.75,
+        "cross_entropy": 0.6534568667411804
+      }
     }
-  },
-  "dataset": "Tao Wu PD MRI processed cohort (40 participants; participant-level held-out evaluation)",
-  "portable_manifest_sha256": "4430b880c0afc3a4b4deb96aa97cc6171722e34f9865c40196a914fb80933ee1",
-  "test_evaluation_note": "Not accessed during final tuning; prior test results belong to earlier checkpoints.",
-  "tuning_search": "artifacts/model_evaluation/active_validation_selection.json"
+  }
 }

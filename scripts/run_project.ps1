@@ -1,4 +1,4 @@
-param(
+﻿param(
     [int]$Port = 8501,
     [string]$HostAddress = "127.0.0.1"
 )
@@ -62,7 +62,7 @@ function Test-PythonImports {
             $paths += $oldPythonPath
         }
         $env:PYTHONPATH = ($paths -join [IO.Path]::PathSeparator)
-        $output = Invoke-PythonCandidate $Candidate @("-c", "import yaml, PIL, numpy, torch, streamlit, pandas, cv2, reportlab; print('ok')") 2>$null
+        $output = Invoke-PythonCandidate $Candidate @("-c", "import yaml, PIL, numpy, torch, torchvision, streamlit, pandas, cv2, reportlab; print('ok')") 2>$null
         return ($LASTEXITCODE -eq 0 -and (($output | Select-Object -First 1) -eq "ok"))
     } catch {
         return $false
@@ -213,9 +213,35 @@ function Select-PythonRuntime {
     throw "Required packages are unavailable. Connect to the internet and run again, or install Python 3.12 and share the work\py312-runtime folder with this project."
 }
 
-$modelPath = Join-Path $root "models\best_model.pt"
-if (-not (Test-Path $modelPath)) {
-    Write-Host "Warning: models\best_model.pt was not found. Predictions need the trained model files in the models folder."
+$selectionPath = Join-Path $root "configs\model_selection.json"
+if (-not (Test-Path $selectionPath)) {
+    throw "Missing configs\model_selection.json."
+}
+$selection = Get-Content -Raw $selectionPath | ConvertFrom-Json
+function Test-CheckpointPointer {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) { return $true }
+    $stream = [IO.File]::OpenRead($Path)
+    try {
+        $bytes = New-Object byte[] 64
+        $count = $stream.Read($bytes, 0, $bytes.Length)
+        return [Text.Encoding]::ASCII.GetString($bytes, 0, $count).StartsWith("version https://git-lfs.github.com/spec/v1")
+    } finally { $stream.Dispose() }
+}
+$missing = @()
+foreach ($entry in $selection.models.PSObject.Properties) {
+    $path = Join-Path $root $entry.Value.checkpoint
+    if (Test-CheckpointPointer $path) { $missing += $path }
+}
+if ($missing.Count -gt 0) {
+    if ((Test-Path (Join-Path $root ".git")) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+        Write-Host "Downloading selected model weights with Git LFS..."
+        & git -C $root lfs pull
+    }
+    $missing = @($missing | Where-Object { Test-CheckpointPointer $_ })
+    if ($missing.Count -gt 0) {
+        throw "Model weights are missing. Clone the repository with Git LFS installed, then run git lfs pull in the project folder."
+    }
 }
 
 if (Test-WebApp $Port) {

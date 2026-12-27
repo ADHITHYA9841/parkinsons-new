@@ -505,18 +505,19 @@ def _comparison_rows(source: dict[str, Any] | list[Any] | None, metric_key: str)
 
 def _render_model_comparison() -> None:
     _page_header("Performance dashboard", "Model comparison",
-                 "Validation results for the active tuned checkpoints, with earlier test results shown separately.")
+                 "Validation and exploratory test results for the active checkpoints.")
     tabs = st.tabs(["Participant-held-out evaluation", "OpenNeuro ds005892 CV"])
     with tabs[0]:
-        tuning = _read_json("artifacts/model_evaluation/active_validation_selection.json")
-        historical = _read_json("artifacts/model_evaluation/historical_tao_wu_test_summary.json")
-        st.warning("Active checkpoints were selected using eight validation participants. The test set was not rerun after tuning. Historical test metrics below belong to the earlier checkpoints and do not describe the active models.")
-        selected = tuning.get("selected_by_model", {}) if isinstance(tuning, dict) else {}
+        selection = _read_json("configs/model_selection.json")
+        selected = selection.get("models", {}) if isinstance(selection, dict) else {}
+        st.warning("The Tao Wu split contains eight validation and eight test participants. Test results are exploratory because this cohort has prior project exposure.")
         rows = []
         for name, record in selected.items():
-            metrics = record.get("validation_metrics", {})
-            rows.append({"Model": MODEL_LABELS.get(name, name), "Selected setting": record.get("trial", ""),
-                         "Validation accuracy": _percent(metrics.get("accuracy")),
+            metrics = record.get("test_metrics", {})
+            rows.append({"Model": MODEL_LABELS.get(name, name),
+                         "Validation accuracy": _percent(record.get("validation_metrics", {}).get("accuracy")),
+                         "Test accuracy": _percent(metrics.get("accuracy")),
+                         "Precision": _percent(metrics.get("precision")),
                          "Sensitivity": _percent(metrics.get("sensitivity")),
                          "Specificity": _percent(metrics.get("specificity")),
                          "F1": _percent(metrics.get("f1")),
@@ -524,22 +525,18 @@ def _render_model_comparison() -> None:
         if rows:
             _dataframe(rows)
             import pandas as pd
-            chart = pd.DataFrame([{"Model": row["Model"], "Validation accuracy": float(selected[name]["validation_metrics"].get("accuracy", 0))}
-                                  for name, row in zip(selected, rows)])
-            st.bar_chart(chart.set_index("Model"), y_label="Validation accuracy")
-            buffer = io.StringIO(); writer = csv.DictWriter(buffer, fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
-            st.download_button("Download tuned validation comparison", buffer.getvalue(), "tuned_validation_comparison.csv", "text/csv")
+            chart = pd.DataFrame([{"Model": MODEL_LABELS.get(name, name),
+                                   "Validation": record.get("validation_metrics", {}).get("accuracy"),
+                                   "Test": record.get("test_metrics", {}).get("accuracy")}
+                                  for name, record in selected.items()])
+            st.bar_chart(chart.set_index("Model"), y_label="Accuracy")
+            buffer = io.StringIO()
+            writer = csv.DictWriter(buffer, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+            st.download_button("Download comparison", buffer.getvalue(), "model_comparison.csv", "text/csv")
         else:
-            st.info("Validation tuning results are not available yet.")
-        old_models = historical.get("models", {}) if isinstance(historical, dict) else {}
-        if old_models:
-            st.markdown("#### Earlier frozen checkpoints · historical test results")
-            _dataframe([{ "Model": MODEL_LABELS.get(name, name), "Test accuracy": _percent(record.get("test", {}).get("accuracy")),
-                         "Sensitivity": _percent(record.get("test", {}).get("sensitivity")),
-                         "Specificity": _percent(record.get("test", {}).get("specificity")),
-                         "F1": _percent(record.get("test", {}).get("f1")),
-                         "ROC-AUC": f"{record['test']['roc_auc']:.3f}" if record.get("test", {}).get("roc_auc") is not None else "N/A"}
-                        for name, record in old_models.items()])
+            st.info("Selected model results are unavailable.")
 
     with tabs[1]:
         cv = _read_json("artifacts/model_evaluation/openneuro_ds005892_cv/cross_validation_results.json")
