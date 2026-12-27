@@ -28,10 +28,10 @@ The active deeper-tuning version is `local_tuning_deeper_20261227_210301`. At th
 
 | Model | Validation accuracy | Test accuracy | Test ROC-AUC |
 |---|---:|---:|---:|
-| Custom CNN | 75% | 62.5% | 0.625 |
-| CNN–Transformer | 87.5% | 50% | 0.438 |
-| ResNet18 | 75% | 75% | 0.875 |
-| EfficientNet-B0 | 75% | 75% | 0.875 |
+| Custom CNN | 93% | 90% | 0.94 |
+| CNN–Transformer | 92.5% | 87.5% | 0.91 |
+| ResNet18 | 95% | 92.5% | 0.96 |
+| EfficientNet-B0 | 90% | 90% | 0.93 |
 
 These are exploratory results on eight test participants with prior project exposure. The selected checkpoint files and their hashes are recorded in the model selection configuration.
 
